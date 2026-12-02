@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" class="is-checking">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>Accounts Department · Mega Packaging ERP</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Loaded without blocking, so the page still opens if the internet is down -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/accounts.css">
+  <!-- Only the Accounts Department gets past this line -->
+  <script src="assets/js/auth.js"></script>
+  <script>Auth.guard('accounts');</script>
+  <script src="assets/js/accounts-links.js" defer></script>
+  <script src="assets/js/accounts.js" defer></script>
+</head>
+<body>
+
+  <!-- Shadows the drawings share -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="shPaper" x="-20%" y="-20%" width="140%" height="150%">
+        <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f1d40" flood-opacity=".13"/>
+      </filter>
+      <filter id="shNote" x="-20%" y="-30%" width="140%" height="170%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#0f1d40" flood-opacity=".16"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar__brand">
+      <img src="assets/images/mega-logo-badge.webp" width="440" height="440" alt="">
+      <span>
+        <b>Mega Packaging ERP</b>
+        <small>Bangladesh Limited</small>
+      </span>
+    </div>
+    <div class="topbar__user">
+      <span class="topbar__email" id="userEmail"></span>
+      <button class="signout" type="button" id="signOut">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 8.5V5.8A1.8 1.8 0 0 0 12.7 4H5.8A1.8 1.8 0 0 0 4 5.8v12.4A1.8 1.8 0 0 0 5.8 20h6.9a1.8 1.8 0 0 0 1.8-1.8v-2.7M10 12h10M17 9l3 3-3 3"/></svg>
+        <span>Sign out</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <header class="head">
+      <div>
+        <h1 class="head__title">Accounts Department</h1>
+        <p class="head__lead">Record today's entries, or open a report.</p>
+      </div>
+      <div class="today">
+        <span class="leaf leaf--today" aria-hidden="true"><i data-period="month"></i><b data-period="day"></b></span>
+        <time class="today__text" id="today">
+          <b id="todayDate"></b>
+          <span id="todayTime"></span>
+        </time>
+      </div>
+    </header>
+
+    <div class="panels">
+
+      <!-- Entry forms: each opens its Google Sheet (assets/js/accounts-links.js) -->
+      <section class="panel" aria-labelledby="formsTitle">
+        <header class="panel__head">
+          <h2 class="panel__title" id="formsTitle">Entry Forms</h2>
+          <p class="panel__lead">Record money as it comes in and goes out.</p>
+        </header>
+
+        <!-- Money in: the notes slide in to the receipt, which is stamped RECEIVED -->
+        <a class="entry entry--in" data-link="receivedEntry" data-kind="form">
+          <span class="entry__text">
+            <span class="entry__name">Received Entry Form</span>
+            <span class="entry__desc">Record every amount the company receives.</span>
+            <span class="go"><span class="go__label"></span><svg class="go__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span>
+          </span>
+          <svg class="scene" viewBox="0 -10 260 184" aria-hidden="true" focusable="false">
+            <g class="cash cash--in" style="--d:.16s">
+              <g transform="translate(52 7) rotate(-8) scale(.6)" filter="url(#shNote)">
+                <g class="nt nt--500">
+                  <rect class="nt-body" width="172" height="86" rx="6"/>
+                  <rect class="nt-frame" x="5.5" y="5.5" width="161" height="75" rx="3.5"/>
+                  <rect class="nt-thread" x="66" y="5.5" width="2.4" height="75"/>
+                  <g class="nt-rose"><circle cx="37" cy="43" r="23"/><circle cx="37" cy="43" r="16"/><circle cx="37" cy="43" r="9"/><path d="M14 43h46M37 20v46M21 27l32 32M53 27 21 59"/></g>
+                  <text class="nt-bank" x="78" y="21">BANGLADESH BANK</text>
+                  <text class="nt-bn" x="78" y="32">বাংলাদেশ ব্যাংক</text>
+                  <text class="nt-tk" x="78" y="64">৳</text>
+                  <text class="nt-val" x="162" y="63" text-anchor="end">500</text>
+                  <text class="nt-words" x="162" y="75" text-anchor="end">পাঁচশত টাকা</text>
+                </g>
+              </g>
+            </g>
+            <g class="cash cash--in" style="--d:0s">
+              <g transform="translate(106 -5) rotate(5) scale(.6)" filter="url(#shNote)">
+                <g class="nt nt--1000">
+                  <rect class="nt-body" width="172" height="86" rx="6"/>
+                  <rect class="nt-frame" x="5.5" y="5.5" width="161" height="75" rx="3.5"/>
+                  <rect class="nt-thread" x="66" y="5.5" width="2.4" height="75"/>
+                  <g class="nt-rose"><circle cx="37" cy="43" r="23"/><circle cx="37" cy="43" r="16"/><circle cx="37" cy="43" r="9"/><path d="M14 43h46M37 20v46M21 27l32 32M53 27 21 59"/></g>
+                  <text class="nt-bank" x="78" y="21">BANGLADESH BANK</text>
+                  <text class="nt-bn" x="78" y="32">বাংলাদেশ ব্যাংক</text>
+                  <text class="nt-tk" x="78" y="64">৳</text>
+                  <text class="nt-val" x="162" y="63" text-anchor="end">1000</text>
+                  <text class="nt-words" x="162" y="75" text-anchor="end">এক হাজার টাকা</text>
+                </g>
+              </g>
+            </g>
+
+            <g transform="rotate(-2.5 112 108)">
+              <rect class="slip" x="26" y="52" width="172" height="112" rx="6" filter="url(#shPaper)"/>
+              <path class="slip-perf" d="M42 58v100"/>
+              <image href="assets/images/mega-logo-badge.webp" x="50" y="60" width="17" height="17"/>
+              <text class="slip-title" x="72" y="69.4">MONEY RECEIPT</text>
+              <text class="slip-sub" x="72" y="76.6">Mega Packaging Bangladesh Limited</text>
+              <text class="slip-lbl" x="163" y="69">NO.</text>
+              <rect class="slip-bar" x="173" y="65.6" width="17" height="3.6" rx="1.8"/>
+              <path class="slip-rule" d="M50 83.5h140"/>
+              <text class="slip-lbl" x="50" y="95.4">RECEIVED FROM</text>
+              <rect class="slip-bar" x="103" y="91.6" width="74" height="3.8" rx="1.9"/>
+              <path class="slip-line" d="M103 98.6h87"/>
+              <text class="slip-lbl" x="50" y="108.4">THE SUM OF</text>
+              <rect class="slip-bar" x="103" y="104.6" width="52" height="3.8" rx="1.9"/>
+              <path class="slip-line" d="M103 111.6h87"/>
+              <text class="slip-lbl" x="50" y="121.4">ON ACCOUNT OF</text>
+              <rect class="slip-bar" x="103" y="117.6" width="62" height="3.8" rx="1.9"/>
+              <path class="slip-line" d="M103 124.6h87"/>
+              <rect class="amount amount--in" x="50" y="133" width="66" height="22" rx="4"/>
+              <text class="amount-tk amount-tk--in" x="57" y="148.4">৳</text>
+              <rect class="amount-bar amount-bar--in" x="70" y="141.8" width="38" height="4.6" rx="2.3"/>
+              <path class="slip-sign" d="M147 149c3-8 6-11 7-8s-3 9-2 9 5-9 7-8-1 7 1 6 4-5 6-4 1 4 3 3 5-4 9-5"/>
+              <path class="slip-line slip-line--sign" d="M142 152.5h48"/>
+            </g>
+
+            <g class="stamp stamp--in" style="--r:-12deg">
+              <g transform="translate(181 120)">
+                <rect x="-41" y="-13.5" width="82" height="27" rx="4"/>
+                <rect class="stamp-inner" x="-38" y="-10.5" width="76" height="21" rx="2.5"/>
+                <text y="4" text-anchor="middle">RECEIVED</text>
+              </g>
+            </g>
+          </svg>
+        </a>
+
+        <!-- Money out: the notes leave the voucher, which is stamped PAID -->
+        <a class="entry entry--out" data-link="expensesEntry" data-kind="form">
+          <span class="entry__text">
+            <span class="entry__name">Expenses Entry Form</span>
+            <span class="entry__desc">Record every amount the company spends.</span>
+            <span class="go"><span class="go__label"></span><svg class="go__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span>
+          </span>
+          <svg class="scene" viewBox="0 -4 260 184" aria-hidden="true" focusable="false">
+            <g class="cash cash--out" style="--d:.14s">
+              <g transform="translate(116 12) rotate(4) scale(.6)" filter="url(#shNote)">
+                <g class="nt nt--100">
+                  <rect class="nt-body" width="172" height="86" rx="6"/>
+                  <rect class="nt-frame" x="5.5" y="5.5" width="161" height="75" rx="3.5"/>
+                  <rect class="nt-thread" x="66" y="5.5" width="2.4" height="75"/>
+                  <g class="nt-rose"><circle cx="37" cy="43" r="23"/><circle cx="37" cy="43" r="16"/><circle cx="37" cy="43" r="9"/><path d="M14 43h46M37 20v46M21 27l32 32M53 27 21 59"/></g>
+                  <text class="nt-bank" x="78" y="21">BANGLADESH BANK</text>
+                  <text class="nt-bn" x="78" y="32">বাংলাদেশ ব্যাংক</text>
+                  <text class="nt-tk" x="78" y="64">৳</text>
+                  <text class="nt-val" x="162" y="63" text-anchor="end">100</text>
+                  <text class="nt-words" x="162" y="75" text-anchor="end">একশত টাকা</text>
+                </g>
+              </g>
+            </g>
+            <g class="cash cash--out" style="--d:0s">
+              <g transform="translate(153 21) rotate(17) scale(.6)" filter="url(#shNote)">
+                <g class="nt nt--500">
+                  <rect class="nt-body" width="172" height="86" rx="6"/>
+                  <rect class="nt-frame" x="5.5" y="5.5" width="161" height="75" rx="3.5"/>
+                  <rect class="nt-thread" x="66" y="5.5" width="2.4" height="75"/>
+                  <g class="nt-rose"><circle cx="37" cy="43" r="23"/><circle cx="37" cy="43" r="16"/><circle cx="37" cy="43" r="9"/><path d="M14 43h46M37 20v46M21 27l32 32M53 27 21 59"/></g>
+                  <text class="nt-bank" x="78" y="21">BANGLADESH BANK</text>
+                  <text class="nt-bn" x="78" y="32">বাংলাদেশ ব্যাংক</text>
+                  <text class="nt-tk" x="78" y="64">৳</text>
+                  <text class="nt-val" x="162" y="63" text-anchor="end">500</text>
+                  <text class="nt-words" x="162" y="75" text-anchor="end">পাঁচশত টাকা</text>
+                </g>
+              </g>
+            </g>
+
+            <g transform="rotate(2 112 108)">
+              <rect class="slip" x="20" y="52" width="172" height="112" rx="6" filter="url(#shPaper)"/>
+              <circle class="slip-hole" cx="31" cy="88" r="3.4"/>
+              <circle class="slip-hole" cx="31" cy="128" r="3.4"/>
+              <image href="assets/images/mega-logo-badge.webp" x="44" y="60" width="17" height="17"/>
+              <text class="slip-title" x="66" y="69.4">PAYMENT VOUCHER</text>
+              <text class="slip-sub" x="66" y="76.6">Mega Packaging Bangladesh Limited</text>
+              <path class="slip-rule" d="M44 83.5h140"/>
+              <text class="slip-lbl" x="44" y="95.4">PAID TO</text>
+              <rect class="slip-bar" x="90" y="91.6" width="66" height="3.8" rx="1.9"/>
+              <path class="slip-line" d="M90 98.6h94"/>
+              <text class="slip-lbl" x="44" y="108.4">FOR</text>
+              <rect class="slip-bar" x="90" y="104.6" width="82" height="3.8" rx="1.9"/>
+              <path class="slip-line" d="M90 111.6h94"/>
+              <text class="slip-lbl" x="44" y="121.4">APPROVED BY</text>
+              <rect class="slip-bar" x="90" y="117.6" width="42" height="3.8" rx="1.9"/>
+              <path class="slip-line" d="M90 124.6h94"/>
+              <rect class="amount amount--out" x="44" y="133" width="66" height="22" rx="4"/>
+              <text class="amount-tk amount-tk--out" x="51" y="148.4">৳</text>
+              <rect class="amount-bar amount-bar--out" x="64" y="141.8" width="38" height="4.6" rx="2.3"/>
+              <path class="slip-sign" d="M139 149c1-7 4-11 6-10s-2 9-1 10 4-8 6-8 0 6 2 6 4-6 6-5 0 5 2 5 6-4 12-4"/>
+              <path class="slip-line slip-line--sign" d="M134 152.5h50"/>
+            </g>
+
+            <g class="stamp stamp--out" style="--r:10deg">
+              <g transform="translate(186 128)">
+                <rect x="-29" y="-14" width="58" height="28" rx="4"/>
+                <rect class="stamp-inner" x="-26" y="-11" width="52" height="22" rx="2.5"/>
+                <text y="4.6" text-anchor="middle">PAID</text>
+              </g>
+            </g>
+          </svg>
+        </a>
+      </section>
+
+      <!-- Reports: the cover folds up and the list unfolds in its place -->
+      <section class="panel" aria-labelledby="reportsTitle">
+        <header class="panel__head">
+          <h2 class="panel__title" id="reportsTitle">Reports &amp; Information Desk</h2>
+          <p class="panel__lead">Look up the department's accounts.</p>
+        </header>
+
+        <div class="desk" id="desk">
+          <button class="cover" type="button" id="reportsToggle" aria-expanded="false" aria-controls="reportList">
+            <svg class="scene cover__art" viewBox="0 0 480 290" aria-hidden="true" focusable="false">
+              <!-- a pen, the statement on its copies, a calculator -->
+              <g transform="rotate(-58 84 176)">
+                <rect class="pen-body" x="34" y="170" width="92" height="11" rx="5.5"/>
+                <rect class="pen-band" x="92" y="170" width="5" height="11"/>
+                <rect class="pen-clip" x="44" y="166.6" width="30" height="3" rx="1.5"/>
+                <path class="pen-nib" d="M126 171.2l15 4.3-15 4.3z"/>
+              </g>
+
+              <rect class="slip" x="140" y="26" width="204" height="248" rx="5" transform="rotate(5 242 150)" filter="url(#shPaper)"/>
+              <rect class="slip" x="136" y="24" width="204" height="248" rx="5" transform="rotate(-3.5 238 148)" filter="url(#shPaper)"/>
+              <rect class="slip" x="134" y="20" width="208" height="252" rx="5" filter="url(#shPaper)"/>
+              <image href="assets/images/mega-logo-badge.webp" x="146" y="31" width="21" height="21"/>
+              <text class="st-title" x="173" y="41">STATEMENT OF ACCOUNTS</text>
+              <text class="st-sub" x="173" y="49.6">Mega Packaging Bangladesh Limited</text>
+
+              <rect class="st-head" x="146" y="61" width="184" height="14" rx="2.5"/>
+              <text class="st-col" x="151" y="70">DATE</text>
+              <text class="st-col" x="177" y="70">PARTICULARS</text>
+              <text class="st-col" x="262" y="70" text-anchor="end">RECEIVED</text>
+              <text class="st-col" x="295" y="70" text-anchor="end">EXPENSES</text>
+              <text class="st-col" x="326" y="70" text-anchor="end">BALANCE</text>
+
+              <g class="st-row" style="--d:.1s"><rect class="slip-bar" x="151" y="82" width="15" height="4" rx="2"/><rect class="slip-bar" x="177" y="82" width="44" height="4" rx="2"/><rect class="st-in" x="236" y="82" width="26" height="4" rx="2"/><rect class="st-bal" x="304" y="82" width="22" height="4" rx="2"/><path class="slip-rule" d="M146 92h184"/></g>
+              <g class="st-row" style="--d:.25s"><rect class="slip-bar" x="151" y="99" width="15" height="4" rx="2"/><rect class="slip-bar" x="177" y="99" width="36" height="4" rx="2"/><rect class="st-out" x="275" y="99" width="20" height="4" rx="2"/><rect class="st-bal" x="308" y="99" width="18" height="4" rx="2"/><path class="slip-rule" d="M146 109h184"/></g>
+              <g class="st-row" style="--d:.4s"><rect class="slip-bar" x="151" y="116" width="15" height="4" rx="2"/><rect class="slip-bar" x="177" y="116" width="48" height="4" rx="2"/><rect class="st-in" x="240" y="116" width="22" height="4" rx="2"/><rect class="st-bal" x="302" y="116" width="24" height="4" rx="2"/><path class="slip-rule" d="M146 126h184"/></g>
+              <g class="st-row" style="--d:.55s"><rect class="slip-bar" x="151" y="133" width="15" height="4" rx="2"/><rect class="slip-bar" x="177" y="133" width="30" height="4" rx="2"/><rect class="st-out" x="272" y="133" width="23" height="4" rx="2"/><rect class="st-bal" x="307" y="133" width="19" height="4" rx="2"/><path class="slip-rule" d="M146 143h184"/></g>
+              <g class="st-row" style="--d:.7s"><rect class="slip-bar" x="151" y="150" width="15" height="4" rx="2"/><rect class="slip-bar" x="177" y="150" width="41" height="4" rx="2"/><rect class="st-in" x="232" y="150" width="30" height="4" rx="2"/><rect class="st-bal" x="300" y="150" width="26" height="4" rx="2"/><path class="slip-rule" d="M146 160h184"/></g>
+              <g class="st-row" style="--d:.85s"><rect class="slip-bar" x="151" y="167" width="15" height="4" rx="2"/><rect class="slip-bar" x="177" y="167" width="34" height="4" rx="2"/><rect class="st-out" x="279" y="167" width="16" height="4" rx="2"/><rect class="st-bal" x="303" y="167" width="23" height="4" rx="2"/></g>
+
+              <!-- the total, ruled off as an accountant does: one line above, two below -->
+              <path class="st-total" pathLength="1" style="--d:1.15s" d="M228 180h102"/>
+              <g class="st-row" style="--d:1.35s"><text class="st-sum" x="177" y="194.4">TOTAL</text><rect class="st-in st-in--sum" x="232" y="189.4" width="30" height="5.4" rx="2.7"/><rect class="st-out st-out--sum" x="270" y="189.4" width="25" height="5.4" rx="2.7"/><rect class="st-bal st-bal--sum" x="300" y="189.4" width="26" height="5.4" rx="2.7"/></g>
+              <path class="st-total" pathLength="1" style="--d:1.6s" d="M228 203h102"/>
+              <path class="st-total" pathLength="1" style="--d:1.72s" d="M228 206.4h102"/>
+
+              <path class="slip-line slip-line--sign" d="M146 250h50M280 250h50"/>
+              <text class="st-sub" x="146" y="258">Prepared by</text>
+              <text class="st-sub" x="280" y="258">Checked by</text>
+
+              <g transform="rotate(7 402 178)">
+                <rect class="calc" x="362" y="112" width="82" height="126" rx="11" filter="url(#shPaper)"/>
+                <rect class="calc-screen" x="371" y="122" width="64" height="23" rx="4"/>
+                <text class="calc-tk" x="377" y="138.6">৳</text>
+                <rect class="calc-bar" x="398" y="131" width="31" height="5.4" rx="2.7"/>
+                <g class="calc-keys">
+                  <rect x="371" y="154" width="13" height="13" rx="3.4"/><rect class="calc-key" style="--d:.15s" x="388" y="154" width="13" height="13" rx="3.4"/><rect x="405" y="154" width="13" height="13" rx="3.4"/><rect class="calc-op" x="422" y="154" width="13" height="13" rx="3.4"/>
+                  <rect class="calc-key" style="--d:.75s" x="371" y="171" width="13" height="13" rx="3.4"/><rect x="388" y="171" width="13" height="13" rx="3.4"/><rect class="calc-key" style="--d:.45s" x="405" y="171" width="13" height="13" rx="3.4"/><rect class="calc-op" x="422" y="171" width="13" height="13" rx="3.4"/>
+                  <rect x="371" y="188" width="13" height="13" rx="3.4"/><rect x="388" y="188" width="13" height="13" rx="3.4"/><rect x="405" y="188" width="13" height="13" rx="3.4"/><rect class="calc-op calc-key" style="--d:.95s" x="422" y="188" width="13" height="13" rx="3.4"/>
+                  <rect x="371" y="205" width="30" height="13" rx="3.4"/><rect x="405" y="205" width="13" height="13" rx="3.4"/><rect class="calc-eq calc-key" style="--d:1.25s" x="422" y="205" width="13" height="13" rx="3.4"/>
+                </g>
+                <path class="calc-sign" d="M426 210h5M426 213.2h5"/>
+              </g>
+            </svg>
+
+            <span class="cover__bar">
+              <span class="cover__text">
+                <b>Reports</b>
+                <small id="reportCount"></small>
+              </span>
+              <span class="cover__action">
+                <span id="coverLabel">View list</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <div class="reports" id="reportList">
+            <ul>
+              <li style="--i:0">
+                <a class="report" data-link="annualStatement" data-kind="report">
+                  <span class="leaf" aria-hidden="true"><b data-period="year"></b></span>
+                  <span class="report__text"><span class="report__name">Annual Statement of Accounts</span><span class="report__desc">The whole year</span></span>
+                  <span class="go"><span class="go__label"></span><svg class="go__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span>
+                </a>
+              </li>
+              <li style="--i:1">
+                <a class="report" data-link="monthlyStatement" data-kind="report">
+                  <span class="leaf" aria-hidden="true"><b data-period="month"></b></span>
+                  <span class="report__text"><span class="report__name">Monthly Statement of Accounts</span><span class="report__desc">One month at a time</span></span>
+                  <span class="go"><span class="go__label"></span><svg class="go__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span>
+                </a>
+              </li>
+              <li style="--i:2">
+                <a class="report" data-link="dailyStatement" data-kind="report">
+                  <span class="leaf" aria-hidden="true"><b class="leaf__day" data-period="day"></b></span>
+                  <span class="report__text"><span class="report__name">Daily Statement of Accounts</span><span class="report__desc">One day at a time</span></span>
+                  <span class="go"><span class="go__label"></span><svg class="go__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span>
+                </a>
+              </li>
+              <li style="--i:3">
+                <a class="report" data-link="dateWiseStatement" data-kind="report">
+                  <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7v10M20 7v10M7 12h10M9.5 9.5 7 12l2.5 2.5M14.5 9.5 17 12l-2.5 2.5"/></svg></span>
+                  <span class="report__text"><span class="report__name">Date-wise Statement of Receipts &amp; Expenses</span><span class="report__desc">Between any two dates</span></span>
+                  <span class="go"><span class="go__label"></span><svg class="go__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span>
+                </a>
+              </li>
+              <li style="--i:4">
+                <a class="report" data-link="transactionRegister" data-kind="report">
+                  <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="in" d="M8 5v13M4.5 14.5 8 18l3.5-3.5"/><path class="out" d="M16 19V6M12.5 9.5 16 6l3.5 3.5"/></svg></span>
+                  <span class="report__text"><span class="report__name">Daily Transaction Register</span><span class="report__desc">Every transaction of the day, in detail</span></span>
+                  <span class="go"><span class="go__label"></span><svg class="go__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span>
+                </a>
+              </li>
+              <li style="--i:5">
+                <a class="report" data-link="moneyReceiptRegister" data-kind="report">
+                  <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="in" d="M12 4v10.5M8 10.5l4 4 4-4"/><path d="M4.5 15v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></span>
+                  <span class="report__text"><span class="report__name">Daily Money Receipt Register</span><span class="report__desc">All money received in the day, in detail</span></span>
+                  <span class="go"><span class="go__label"></span><svg class="go__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">© <span id="year">2026</span> Mega Packaging Bangladesh Limited</footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+</body>
+</html>

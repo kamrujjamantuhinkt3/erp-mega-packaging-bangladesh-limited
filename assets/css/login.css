@@ -1,7 +1,7 @@
 /* =====================================================================
    Mega Packaging ERP: sign-in page
-   Two steps: email or username + password, then a one-time code sent
-   by SMS to the account's mobile. Light and calm, like the preloader.
+   Each department signs in with its own email and password, then goes
+   on to its own page. Light and calm, like the preloader.
    ===================================================================== */
 
 :root {
@@ -28,10 +28,7 @@
   --danger: #d33a45;
   --danger-ink: #b3262f;
   --danger-soft: #fdf1f2;
-  --info-ink: #0942a8;
   --warn-ink: #8a5300;
-  --warn-soft: #fff8eb;
-  --warn-line: #f2d9a6;
 
   --font-head: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
@@ -361,105 +358,7 @@ input {
   padding: 28px 0;
 }
 
-/* The two steps, and how far along they are */
-.steps {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 30px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--faint);
-}
-
-.steps__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  white-space: nowrap;
-  transition: color .3s;
-}
-
-.steps__dot {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 50%;
-  background: #fff;
-  font: 700 12px/1 var(--font-head);
-  color: var(--faint);
-  transition: background-color .3s, border-color .3s, color .3s, box-shadow .3s;
-}
-
-.steps__dot svg {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  stroke: #fff;
-  stroke-width: 3;
-  opacity: 0;
-  transform: scale(.4);
-  transition: opacity .3s, transform .35s var(--ease-out);
-}
-
-.steps__bar {
-  flex: 1;
-  height: 2px;
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--line);
-}
-
-.steps__bar i {
-  display: block;
-  height: 100%;
-  background: var(--success);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform .6s var(--ease-out);
-}
-
-/* the step in progress */
-.steps[data-step="1"] .steps__item--1,
-.steps[data-step="2"] .steps__item--2 {
-  color: var(--ink);
-}
-
-.steps[data-step="1"] .steps__item--1 .steps__dot,
-.steps[data-step="2"] .steps__item--2 .steps__dot {
-  border-color: var(--brand);
-  color: var(--brand);
-  box-shadow: 0 0 0 4px var(--brand-soft);
-}
-
-/* steps already done */
-.steps[data-step="2"] .steps__item--1,
-.steps[data-step="3"] .steps__item {
-  color: var(--ink-2);
-}
-
-.steps[data-step="2"] .steps__item--1 .steps__dot,
-.steps[data-step="3"] .steps__dot {
-  border-color: var(--success);
-  background: var(--success);
-  color: transparent;
-}
-
-.steps[data-step="2"] .steps__item--1 .steps__dot svg,
-.steps[data-step="3"] .steps__dot svg {
-  opacity: 1;
-  transform: none;
-}
-
-.steps[data-step="2"] .steps__bar i,
-.steps[data-step="3"] .steps__bar i {
-  transform: scaleX(1);
-}
-
-/* The panes: one at a time, sliding in the direction of travel */
+/* The panes: the sign-in, then the welcome */
 .pane {
   display: none;
 }
@@ -469,16 +368,8 @@ input {
   animation: pane-in .45s var(--ease-out) both;
 }
 
-.pane.is-active.from-left {
-  animation-name: pane-in-back;
-}
-
 @keyframes pane-in {
   from { opacity: 0; transform: translateX(26px); }
-}
-
-@keyframes pane-in-back {
-  from { opacity: 0; transform: translateX(-26px); }
 }
 
 .pane__title {
@@ -505,8 +396,7 @@ input {
   margin-top: 28px;
 }
 
-.pane__body.is-shaking,
-.otp.is-shaking {
+.pane__body.is-shaking {
   animation: shake .45s cubic-bezier(.36, .07, .19, .97);
 }
 
@@ -534,42 +424,6 @@ input {
   color: var(--brand);
 }
 
-.pane__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 22px -6px;
-  padding: 6px 10px 6px 6px;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color .2s, background-color .2s;
-}
-
-.pane__back svg {
-  width: 16px;
-  height: 16px;
-  transition: transform .2s var(--ease-out);
-}
-
-.pane__back:hover {
-  color: var(--brand);
-  background: var(--brand-soft);
-}
-
-.pane__back:hover svg {
-  transform: translateX(-2px);
-}
-
-.pane__back:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 1px;
-}
-
 /* Messages */
 .alert {
   display: none;
@@ -589,12 +443,6 @@ input {
 .alert.is-visible {
   display: flex;
   animation: alert-in .35s var(--ease-out);
-}
-
-.alert--info {
-  border-color: var(--brand-line);
-  background: var(--brand-soft);
-  color: var(--info-ink);
 }
 
 .alert svg {
@@ -659,18 +507,6 @@ input {
   pointer-events: none;
   transform: translateY(-50%);
   transition: color .2s, opacity .25s, transform .3s var(--ease-out);
-}
-
-/* the person turns into an envelope once an email address is being typed */
-.field__icon--mail,
-.field.is-email .field__icon--user {
-  opacity: 0;
-  transform: translateY(-50%) scale(.5) rotate(-20deg);
-}
-
-.field.is-email .field__icon--mail {
-  opacity: 1;
-  transform: translateY(-50%);
 }
 
 .field__input {
@@ -889,283 +725,6 @@ input {
 }
 
 /* ---------------------------------------------------------------------
-   Step two: the one-time code
-   --------------------------------------------------------------------- */
-
-/* a phone receiving a message */
-.otp-badge {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: 18px;
-  border-radius: 16px;
-  background: var(--brand-soft);
-  color: var(--brand);
-}
-
-.otp-badge svg {
-  width: 28px;
-  height: 28px;
-}
-
-.otp-badge__dot {
-  fill: currentColor;
-  stroke: none;
-  animation: typing 1.2s ease-in-out infinite;
-}
-
-.otp-badge__dot:nth-of-type(2) { animation-delay: .15s; }
-.otp-badge__dot:nth-of-type(3) { animation-delay: .3s; }
-
-@keyframes typing {
-  0%, 60%, 100% { opacity: .25; }
-  30%           { opacity: 1; }
-}
-
-/* the "new message" dot */
-.otp-badge i {
-  position: absolute;
-  top: 9px;
-  right: 9px;
-  width: 10px;
-  height: 10px;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: var(--success);
-}
-
-.otp-badge i::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  border: 2px solid var(--success);
-  animation: ping 1.6s ease-out infinite;
-}
-
-@keyframes ping {
-  from { opacity: .7; transform: scale(1); }
-  to   { opacity: 0; transform: scale(2.4); }
-}
-
-.otp-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-
-.otp-head label {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-
-.otp-expiry {
-  font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-
-.otp-expiry.is-expired {
-  font-weight: 600;
-  color: var(--danger-ink);
-}
-
-.otp {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.otp__box {
-  width: 100%;
-  min-width: 0;
-  height: 58px;
-  padding: 0;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  outline: none;
-  background: var(--field);
-  font: 700 24px/1 var(--font-head);
-  text-align: center;
-  color: var(--ink);
-  caret-color: var(--brand);
-  transition: border-color .15s, background-color .15s, box-shadow .15s;
-}
-
-.otp__box:hover {
-  border-color: var(--line-strong);
-}
-
-.otp__box:focus {
-  border-color: var(--brand);
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(11, 79, 191, .13);
-}
-
-.otp__box.is-filled {
-  border-color: var(--line-strong);
-  background: #fff;
-  animation: digit-in .2s var(--ease-out);
-}
-
-@keyframes digit-in {
-  from { transform: scale(.88); }
-}
-
-.otp__dash {
-  flex: none;
-  width: 10px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--line-strong);
-}
-
-.otp.is-invalid .otp__box {
-  border-color: var(--danger);
-  box-shadow: 0 0 0 4px rgba(211, 58, 69, .08);
-}
-
-.otp.is-valid .otp__box {
-  border-color: var(--success);
-  background: var(--success-soft);
-  color: #166534;
-}
-
-/* Shown only while no SMS gateway is connected */
-.dev-note {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 11px 12px 11px 14px;
-  border: 1px dashed var(--warn-line);
-  border-radius: 12px;
-  background: var(--warn-soft);
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--warn-ink);
-}
-
-.dev-note[hidden] {
-  display: none;
-}
-
-.dev-note svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-}
-
-.dev-note p {
-  margin: 0;
-}
-
-.dev-note__code {
-  font: 700 14px/1 var(--font-head);
-  letter-spacing: .12em;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.dev-note__fill {
-  flex: none;
-  padding: 7px 12px;
-  border: 1px solid var(--warn-line);
-  border-radius: 9px;
-  background: #fff;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--warn-ink);
-  cursor: pointer;
-  transition: background-color .2s, border-color .2s;
-}
-
-.dev-note__fill:hover {
-  border-color: #e7c27a;
-  background: #fffdf8;
-}
-
-/* Resend, with a ring that fills while the wait runs out */
-.resend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 4px 6px;
-  margin: -4px 0 0;
-  font-size: 13.5px;
-  color: var(--muted);
-}
-
-.resend__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 10px;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  font-weight: 700;
-  color: var(--brand);
-  cursor: pointer;
-  font-variant-numeric: tabular-nums;
-  transition: background-color .2s, color .2s;
-}
-
-.resend__btn:hover:not(:disabled) {
-  background: var(--brand-soft);
-}
-
-.resend__btn:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 1px;
-}
-
-.resend__btn:disabled {
-  font-weight: 600;
-  color: var(--muted);
-  cursor: default;
-}
-
-.resend__ring,
-.resend__icon {
-  width: 16px;
-  height: 16px;
-}
-
-.resend__ring {
-  transform: rotate(-90deg);
-}
-
-.resend__ring circle {
-  stroke-width: 2.4;
-}
-
-.resend__ring circle:first-child {
-  stroke: var(--line);
-}
-
-.resend__progress {
-  stroke: var(--brand);
-  stroke-dasharray: 1 2;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset .3s linear;
-}
-
-.resend__btn:disabled .resend__icon,
-.resend__btn:not(:disabled) .resend__ring {
-  display: none;
-}
-
-.resend__btn:not(:disabled):hover .resend__icon {
-  animation: ic-turn .6s var(--ease-out);
-}
-
-/* ---------------------------------------------------------------------
    Signed in
    --------------------------------------------------------------------- */
 
@@ -1175,6 +734,11 @@ input {
 
 .pane--done.is-active {
   padding: 18px 0 8px;
+}
+
+/* the department's name stays on one line */
+.pane--done .pane__title span {
+  white-space: nowrap;
 }
 
 .done-mark {
@@ -1326,7 +890,7 @@ input {
 }
 
 /* ---------------------------------------------------------------------
-   Entrance (as the preloader opens) and exit (to the dashboard)
+   Entrance (as the preloader opens) and exit (to the department's page)
    --------------------------------------------------------------------- */
 
 .js body:not(.is-ready) {
@@ -1438,23 +1002,6 @@ body.is-leaving {
 
   .pane__title {
     font-size: 26px;
-  }
-
-  .otp {
-    gap: 6px;
-  }
-
-  .otp__box {
-    height: 52px;
-    font-size: 21px;
-  }
-
-  .otp__dash {
-    width: 6px;
-  }
-
-  .dev-note {
-    flex-wrap: wrap;
   }
 
   /* the two developers stack neatly instead of wrapping around the "&" */
