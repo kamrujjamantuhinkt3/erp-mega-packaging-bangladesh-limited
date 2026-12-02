@@ -8,6 +8,7 @@
   /* Brand (from the Mega Packaging logo) */
   --navy: #12204a;
   --brand: #0b4fbf;
+  --sky: #29abe8;
   --brand-soft: #eaf1fd;
   --brand-line: #c8d8f5;
 
@@ -220,28 +221,56 @@ button {
   position: relative;
   display: inline-block;
   margin: 0;
-  padding-bottom: 13px;
+  padding-bottom: 15px;
   font: 800 clamp(26px, 3vw, 36px)/1.15 var(--font-head);
   letter-spacing: -.025em;
   color: var(--navy);
 }
 
-/* ruled off with a double line, the way an accountant closes a total */
-.head__title::after {
-  content: '';
+/* Ruled off with a double line, the way an accountant closes a total. The two lines
+   are drawn one after the other; then a stroke of the logo's light blue keeps
+   running along them, the lower line just behind the upper. */
+.rule {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 6px;
-  border: solid var(--navy);
-  border-width: 1.5px 0;
+  inset: auto 0 0;
+  display: grid;
+  gap: 3px;
+}
+
+.rule i {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  background: var(--navy);
   transform-origin: left center;
-  animation: rule-off .7s var(--ease-fold) .25s backwards;
+  animation: rule-off 1.1s var(--ease-fold) .35s backwards;
+}
+
+.rule i + i {
+  animation-delay: .7s;
 }
 
 @keyframes rule-off {
   from { transform: scaleX(0); }
+}
+
+.rule i::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 36%;
+  background: linear-gradient(90deg, transparent, var(--sky) 65%);
+  transform: translateX(-101%);
+  animation: rule-run 4.5s cubic-bezier(.45, .1, .4, 1) 2.3s infinite;
+}
+
+.rule i + i::after {
+  animation-delay: 2.5s;
+}
+
+@keyframes rule-run {
+  from    { transform: translateX(-101%); }
+  48%, to { transform: translateX(280%); }
 }
 
 .head__lead {
@@ -1125,6 +1154,7 @@ button {
   *::after {
     animation-duration: .01ms !important;
     animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
     transition-delay: 0s !important;
   }
