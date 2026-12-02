@@ -31,6 +31,13 @@ const Auth = (() => {
       company: 'afitex',
       departments: ['accounts', 'marketing', 'production', 'store'],
     },
+    {
+      email: 'za@mpbl.com',
+      key: '834233045488df84790fc272dbf82b366809910379205c2485e1e89527f249d3',
+      name: 'Z.A Enterprise',
+      company: 'za',
+      departments: ['accounts', 'marketing', 'production', 'store'],
+    },
   ];
 
   const SESSION = 'mpbl-erp-user';   // kept until the browser tab is closed

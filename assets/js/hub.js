@@ -31,8 +31,9 @@
 
   const ink = $('welcomeInk');
   const SEEN = 'mpbl-erp-welcomed';
-  const narrow = window.matchMedia('(max-width: 640px)');      // the company's name takes two lines
+  const narrow = window.matchMedia('(max-width: 640px)');      // a long company name takes two lines
   const HAND = 0.79;      // the size of the hand, the same for every company
+  const LINE = 80;        // from one line of it to the next
   let run = 0;
 
   function welcomed() {
@@ -64,16 +65,16 @@
     const reveals = [...ink.querySelectorAll('.ink-reveal')];
     lines.forEach((line, i) => {
       line.textContent = words[i] || '';
-      line.setAttribute('y', i ? 4 + i * 80 : 0);
+      line.setAttribute('y', i ? 4 + i * LINE : 0);
     });
 
     const written = lines.filter((line) => line.textContent);
     const boxes = written.map((line) => line.getBBox());
-    const last = boxes[boxes.length - 1];
     const x0 = Math.min(...boxes.map((b) => b.x)) - 14;
     const x1 = Math.max(...boxes.map((b) => b.x + b.width)) + 14;
-    const y0 = boxes[0].y - 6;
-    const y1 = last.y + last.height + 8;
+    // the height is set, not measured: a script font that arrives late then moves nothing below
+    const y0 = -47.8;
+    const y1 = 111 + (written.length - 2) * LINE;
     ink.setAttribute('viewBox', [x0, y0, x1 - x0, y1 - y0].map((n) => n.toFixed(1)).join(' '));
     ink.style.aspectRatio = `${(x1 - x0).toFixed(1)} / ${(y1 - y0).toFixed(1)}`;
     ink.parentNode.style.flexBasis = narrow.matches ? '' : `${Math.round((x1 - x0) * HAND)}px`;
@@ -95,7 +96,7 @@
     if (instant || reduceMotion) {
       boxes.forEach((b, i) => reveals[i].setAttribute('width', b.width + 16));
       nib.style.opacity = 0;
-      ink.classList.remove('go');
+      ink.classList.remove('is-writing');
       ink.classList.add('done');
       return;
     }
@@ -109,7 +110,7 @@
       at += step.ms + 60;
       return step;
     });
-    ink.classList.add('go');
+    ink.classList.add('is-writing');
     const start = performance.now();
 
     (function frame(now) {

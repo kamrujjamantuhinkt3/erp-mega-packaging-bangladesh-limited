@@ -12,6 +12,7 @@
   --brand-soft: #eaf1fd;
   --brand-line: #c8d8f5;
   --sky: #29abe8;
+  --paint: var(--brand);   /* the brand colour in the drawings, where nothing is read on it */
 
   --ink: #0f1d40;
   --ink-2: #3b4766;
@@ -75,6 +76,35 @@
   --balance: #9cc2ad;
   --thread: #9fd0b4;
   --cloth: #e9f6ee;
+}
+
+/* Z.A Enterprise: the black and gold of its logo. The gold for words and buttons is the
+   deep one its money receipts use, so that it can be read on white. */
+[data-company="za"] {
+  --deep: #1f1d1a;
+  --brand: #8a6406;
+  --brand-soft: #fbf3dd;
+  --brand-line: #ecd9a4;
+  --sky: #f2c94c;
+  --paint: #b3820f;
+
+  --ink: #15130f;
+  --ink-2: #454037;
+  --muted: #6b6457;
+  --line: #ebe6da;
+  --line-strong: #d8d0bf;
+  --stage: #f9f4e8;
+  --page: #f8f6f1;
+
+  --device: #24211c;
+  --device-2: #3d372c;
+  --glass: #f7edd2;
+  --key: #4d4638;
+  --key-op: #a67c12;
+  --balance: #cfbd8d;
+  --thread: #dcc78f;
+  --cloth: #fbf5e4;
+  --tape: #24211c;      /* black packing tape: gold would be lost on a carton */
 }
 
 *,
@@ -490,7 +520,7 @@ button {
 }
 
 .ink-a { stop-color: var(--deep); }
-.ink-b { stop-color: var(--brand); }
+.ink-b { stop-color: var(--paint); }
 
 .ink-line {
   font-family: var(--font-hand);
@@ -511,7 +541,7 @@ button {
 }
 
 /* each line's timing comes from hub.js, which also moves its reveal */
-.ink.go .ink-line {
+.ink.is-writing .ink-line {
   animation:
     ink-draw calc(var(--ms, 1000) * 1ms) calc(var(--at, 0) * 1ms) ease-out forwards,
     ink-fill .8s calc((var(--at, 0) + var(--ms, 1000) * .6) * 1ms) ease-out forwards;

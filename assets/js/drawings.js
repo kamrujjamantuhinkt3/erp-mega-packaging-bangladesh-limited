@@ -4,10 +4,12 @@
    from workspace.css. How they move is in drawings.css. They never show figures that
    could be mistaken for the company's own: amounts are plain bars. */
 
-/* The company this page belongs to (from <html data-company="...">) */
+/* The company this page belongs to (from <html data-company="...">). Its goods, cloth or
+   cartons, are what the marketing, production and store drawings show. */
 const COMPANY = {
-  mega: { name: 'Mega Packaging Bangladesh Limited', short: 'Mega Packaging', logo: '../assets/images/mega-logo-badge.webp' },
-  afitex: { name: 'Afi Tex Industries Limited', short: 'Afi Tex Industries', logo: '../assets/images/afitex-logo.svg' },
+  mega: { name: 'Mega Packaging Bangladesh Limited', short: 'Mega Packaging', logo: '../assets/images/mega-logo-badge.webp', goods: 'cartons' },
+  afitex: { name: 'Afi Tex Industries Limited', short: 'Afi Tex Industries', logo: '../assets/images/afitex-logo.svg', goods: 'cloth' },
+  za: { name: 'Z.A Enterprise', short: 'Z.A Enterprise', logo: '../assets/images/za-badge.webp', goods: 'cartons' },
 }[document.documentElement.dataset.company];
 
 const Drawings = (() => {
@@ -40,6 +42,17 @@ const Drawings = (() => {
     <text class="nt-val" x="162" y="63" text-anchor="end">${value}</text>
     <text class="nt-words" x="162" y="75" text-anchor="end">${TAKA[value]}</text>
   </g>`;
+
+  const cloth = COMPANY.goods === 'cloth';
+
+  const barcode = (x, y, className = '') => `<rect class="box-label ${className}" x="${x}" y="${y}" width="15" height="10" rx="1"/><path class="box-code" transform="translate(${x + 1.8} ${y + 2.6})" d="M0 0v5M1.1 0v5M3 0v5M5.6 0v5M6.7 0v5M8.6 0v5M9.7 0v5M10.8 0v5"/>`;
+
+  // a carton, 44 wide and 32 high: its parts, and the whole of one, shut and taped
+  const BOX = {
+    front: '<rect class="box-front" width="44" height="32" rx="2"/>',
+    top: '<path class="box-flap" d="M0 2a2 2 0 0 1 2-2h40a2 2 0 0 1 2 2v5H0z"/><rect class="box-tape" x="18.5" width="7" height="11"/>',
+  };
+  const carton = (x, y, { size = 1, print = barcode(25, 18) } = {}) => `<g transform="translate(${x} ${y}) scale(${size})">${BOX.front}${BOX.top}${print}</g>`;
 
   // a labelled line of a form: the label, what's written, and the dotted line under it
   const field = (label, y, x, from, to, length) => `<text class="slip-lbl" x="${x}" y="${y}">${label}</text>${bar(from, y - 3.8, length)}<path class="slip-line" d="M${from} ${y + 3.2}H${to}"/>`;
@@ -206,16 +219,19 @@ const Drawings = (() => {
       </g></g>`);
   };
 
-  /* ---------- Marketing: a post of the company's fabrics gathers likes and reach ---------- */
+  /* ---------- Marketing: a post of the company's goods gathers likes and reach ---------- */
 
   const marketing = () => {
+    const goods = cloth
+      ? '<g class="folded"><path class="fold-1" d="M141 62h36a4.5 4.5 0 0 1 0 9h-36z"/><path class="fold-2" d="M177 52.5h-35a4.5 4.5 0 0 0 0 9h35z"/><path class="fold-3" d="M143 43h33a4.5 4.5 0 0 1 0 9h-33z"/><path class="fold-edge" d="M141 66.5h36M177 57h-35M143 47.5h33"/></g>'
+      : `<clipPath id="mktMedia"><rect x="127" y="34" width="66" height="44" rx="5"/></clipPath><g clip-path="url(#mktMedia)">${[[134.8, 57.4], [160.4, 57.4], [147.6, 39.4]].map(([x, y], i) => `<g class="stacked" style="--d:${0.05 + i * 0.16}s">${carton(x, y, { size: 0.56, print: logo(13, 12, 18) })}</g>`).join('')}</g>`;
     const chip = (x, y, width, inside, delay) => `<g class="pop" style="--d:${delay}s" filter="url(#shTiny)"><rect class="chip" x="${x}" y="${y}" width="${width}" height="18" rx="9"/>${inside}</g>`;
     const heart = (delay, drift) => `<path class="mkt-float" style="--d:${delay}s; --fx:${drift}px" d="M132 87c-2-1.4-2.8-2.4-2.8-3.4a1.4 1.4 0 0 1 2.8-.6 1.4 1.4 0 0 1 2.8.6c0 1-.8 2-2.8 3.4z"/>`;
     return svg('0 0 320 150', `
       <rect class="mkt-phone" x="120" y="6" width="80" height="140" rx="14" filter="url(#shPaper)"/><rect class="mkt-notch" x="150" y="11.2" width="20" height="3.6" rx="1.8"/>
       ${logo(127, 19, 11)}<text class="mkt-name" x="141" y="24.2">${COMPANY.short}</text><text class="mkt-meta" x="141" y="29.6">Sponsored</text>
       <rect class="mkt-media" x="127" y="34" width="66" height="44" rx="5"/>
-      <g class="folded"><path class="fold-1" d="M141 62h36a4.5 4.5 0 0 1 0 9h-36z"/><path class="fold-2" d="M177 52.5h-35a4.5 4.5 0 0 0 0 9h35z"/><path class="fold-3" d="M143 43h33a4.5 4.5 0 0 1 0 9h-33z"/><path class="fold-edge" d="M141 66.5h36M177 57h-35M143 47.5h33"/></g>
+      ${goods}
       <g transform="translate(-31 -54.5)"><path class="mkt-like" d="M163 145c-3.6-2.5-5-4.3-5-6.1a2.4 2.4 0 0 1 5-1 2.4 2.4 0 0 1 5 1c0 1.8-1.4 3.6-5 6.1z"/><path class="mkt-ico" d="M177.6 143.6a4.4 4.4 0 1 0-1.6-1.5l-.6 2.6z"/><path class="mkt-ico" d="M188 142.5l9-5.5-3 9-2-3.4z"/></g>
       ${bar(127, 96, 28, 'slip-bar slip-bar--ink', 3)}${bar(127, 103, 50, 'slip-bar', 2.6)}${bar(127, 108, 38, 'slip-bar', 2.6)}
       <text class="mkt-meta" x="127" y="118.5">Reach</text>
@@ -229,9 +245,10 @@ const Drawings = (() => {
       ${chip(218, 94, 62, `<path class="chip-up" d="M229 107v-7m-2.8 2.8L229 100l2.8 2.8"/>${bar(238, 101.2, 32, 'amount-bar--in')}`, 0.96)}`);
   };
 
-  /* ---------- Production: a loom weaves. The shuttle flies, the reed beats, the cloth rolls on ---------- */
+  /* ---------- Production ---------- */
 
-  const production = () => {
+  // cloth: a loom weaves. The shuttle flies, the reed beats, the cloth rolls on
+  const loom = () => {
     const cones = ['a', 'b', 'c', 'a', 'd', 'b', 'a', 'c'];
     const warp = (odd) => times(12, (i) => `M${78 + i * 14.6 + (odd ? 7.3 : 0)} 38V88`);
     return svg('0 0 320 150', `
@@ -257,20 +274,67 @@ const Drawings = (() => {
       <g><rect class="stand-roll stand-roll--a" x="290" y="112" width="13" height="34" rx="2"/><ellipse class="stand-top" cx="296.5" cy="112.5" rx="6.5" ry="2.6"/><rect class="stand-roll stand-roll--b" x="301" y="121" width="13" height="25" rx="2"/><ellipse class="stand-top" cx="307.5" cy="121.5" rx="6.5" ry="2.6"/></g>`);
   };
 
-  /* ---------- Store: a roll of cloth is shelved and scanned into stock ---------- */
+  // cartons: a packing line. Each carton is filled, sealed, then printed with the company's
+  // mark. One play moves the line on by one carton, so it ends looking just as it began.
+  const packing = () => {
+    const box = (x, inside) => `<g transform="translate(${x} 85.8) scale(.82)">${inside}</g>`;
+    const packs = (className) => [[4, -4.5, 11, 'a'], [16.4, -7.5, 11.4, 'b'], [29.2, -4, 11, 'c']].map(([x, y, width, colour], i) => `<rect class="pack pack--${colour} ${className}" style="--d:${1 + i * 0.14}s" x="${x}" y="${y}" width="${width}" height="14" rx="1.4"/>`).join('');
+    const inside = '<path class="box-inside" d="M1.4 4v-7.4h41.2V4z"/>';
+    const wings = '<path class="box-wing box-wing--l" d="M1 1L-6 -6.4"/><path class="box-wing box-wing--r" d="M43 1L50 -6.4"/>';
+    const mark = logo(13, 12, 18);
+    const machine = (x, front) => `<rect class="post" x="${x}" y="20" width="34" height="16" rx="2.5"/>${front}`;
+    return svg('0 0 320 150', `
+      <defs><clipPath id="packLine"><rect x="20" y="39.4" width="244" height="78.6"/></clipPath></defs>
+      <path class="floor" d="M8 146h312"/>
+      <rect class="post" x="59" y="14" width="5" height="98" rx="2"/><rect class="post" x="241" y="14" width="5" height="98" rx="2"/>
+      <rect class="post" x="72" y="122" width="5" height="24" rx="1.5"/><rect class="post" x="154" y="122" width="5" height="24" rx="1.5"/><rect class="post" x="236" y="122" width="5" height="24" rx="1.5"/>
+      <rect class="pk-frame" x="40" y="112" width="226" height="11" rx="3"/>
+      ${times(8, (i) => `<g class="pk-roller"><circle cx="${60 + i * 25.2}" cy="118.4" r="3.2"/><path d="M${57.6 + i * 25.2} 118.4h4.8"/></g>`)}
+      <g clip-path="url(#packLine)"><g class="pk-line">
+        ${box(68, inside + packs('pk-pack') + BOX.front + wings)}
+        ${box(136, `<g class="pk-open">${inside}${packs('')}</g>${BOX.front}<g class="pk-open">${wings}</g><g class="pk-shut">${BOX.top}</g>`)}
+        ${box(204, `${BOX.front}${BOX.top}<g class="pk-mark">${mark}</g>`)}
+        ${box(272, BOX.front + BOX.top + mark)}
+        <path class="pk-belt" d="M-60 113.2H340"/>
+      </g></g>
+      <rect class="pk-rod pk-rod--seal" x="151" y="36" width="6" height="4"/><g class="pk-seal"><rect class="beam" x="135" y="39" width="38" height="8" rx="2"/><rect class="box-tape" x="150.5" y="45" width="7" height="3.4" rx="1"/></g>
+      <rect class="pk-rod pk-rod--print" x="219" y="36" width="6" height="4"/><g class="pk-print"><rect class="beam" x="209" y="39" width="26" height="17" rx="2"/><path class="pk-vent" d="M214 45h16M214 50h16"/></g>
+      <rect class="beam" x="53" y="13" width="199" height="7.4" rx="3"/>
+      ${machine(69, `${times(3, (i) => `<rect class="loom-screen" x="${73 + i * 9.4}" y="24" width="7.2" height="8" rx="1"/><rect class="pack pack--${'abc'[i]}" x="${74.2 + i * 9.4}" y="27" width="4.8" height="5" rx=".6"/><rect class="beam" x="${72.4 + i * 9.8}" y="36" width="8" height="3.6" rx="1"/>`)}`)}
+      ${machine(137, '<circle class="pk-tape" cx="154" cy="28" r="6.2"/><circle class="core" cx="154" cy="28" r="2.6"/>')}
+      ${machine(205, logo(215.5, 21.5, 13))}
+      <rect class="post" x="14" y="66" width="38" height="80" rx="4"/><path class="pk-flats" d="M19 62.6h28M19 59h28M19 55.4h28M19 51.8h28"/><rect class="loom-screen" x="20" y="73" width="26" height="13" rx="2"/><path class="loom-wave" d="M24 81l4-4 3.4 5 4-6.4 3.4 5.4h3"/><path class="pk-vent" d="M21 128h24M21 133h24M21 138h24"/>
+      <rect class="post" x="250" y="70" width="27" height="76" rx="4"/><rect class="pk-slot" x="254.5" y="90" width="18" height="18" rx="2"/><path class="pk-vent" d="M256 128h15M256 133h15M256 138h15"/><circle class="led" cx="263.5" cy="80" r="3"/>
+      <rect class="pallet" x="281" y="139.4" width="36" height="2.6"/><path class="pallet" d="M283 142h5v4h-5zM296.5 142h5v4h-5zM310 142h5v4h-5z"/>
+      ${carton(281, 113.2, { size: 0.82, print: mark })}${carton(281, 87, { size: 0.82, print: mark })}`);
+  };
+
+  const production = () => (cloth ? loom() : packing());
+
+  /* ---------- Store: the new goods are shelved and scanned into stock ---------- */
 
   const store = () => {
     const roll = (x, y, colour) => `<g class="cloth-roll cloth-roll--${colour}" transform="translate(${x} ${y})"><circle r="15"/><path d="M15 0v15H4"/><circle class="turn" r="11.2"/><circle class="turn" r="7.6"/><circle class="core" r="3.4"/></g>`;
-    const carton = (x) => `<g transform="translate(${x} 102)"><rect class="box-front" width="44" height="32" rx="2"/><path class="box-flap" d="M0 2a2 2 0 0 1 2-2h40a2 2 0 0 1 2 2v5H0z"/><rect class="box-tape" x="18.5" width="7" height="11"/><rect class="box-label" x="25" y="18" width="15" height="10" rx="1"/><path class="box-code" transform="translate(26.8 20.6)" d="M0 0v5M1.1 0v5M3 0v5M5.6 0v5M6.7 0v5M8.6 0v5M9.7 0v5M10.8 0v5"/></g>`;
+    const drum = (x, colour) => `<g class="drum drum--${colour}" transform="translate(${x} 102)"><rect x=".6" width="20.8" height="32" rx="1"/>${[0, 9, 20.6, 29.8].map((y) => `<rect class="drum-rib" y="${y}" width="22" height="2.2" rx="1.1"/>`).join('')}<rect class="box-label" x="6" y="12.6" width="10" height="6.6" rx=".8"/><path class="drum-text" d="M7.8 14.8h6.4M7.8 17h4.2"/></g>`;
+    const tote = '<g transform="translate(88 40)"><rect class="pack pack--b" x="5" y="-6" width="10" height="12" rx="1.4"/><rect class="pack pack--c" x="17" y="-4" width="10" height="12" rx="1.4"/><rect class="pack pack--a" x="29" y="-6.6" width="10" height="12" rx="1.4"/><path class="beam" d="M1 2h42l-2.6 24H3.6z"/><rect class="post" x="-1" y="0" width="46" height="4.4" rx="1.6"/><rect class="tote-grip" x="15" y="9.6" width="14" height="4" rx="2"/></g>';
+    const printed = logo(4, 12, 17) + barcode(25, 18);
+    const shelves = cloth
+      ? `${roll(66, 25.4, 'c')}${roll(97, 25.4, 'b')}${roll(128, 25.4, 'e')}
+      ${roll(50.5, 51, 'a')}${roll(81.5, 51, 'd')}${roll(112.5, 51, 'a')}${roll(143.5, 51, 'f')}`
+      : `${carton(43, 13.8, { size: 0.63, print: logo(13, 12, 18) })}${carton(36, 34, { print: printed })}${tote}`;
+    const below = cloth
+      ? carton(40, 102) + carton(92, 102) + carton(144, 102)
+      : carton(36, 102, { print: printed }) + drum(90, 'a') + drum(115, 'b') + carton(146, 102, { print: printed });
+    const at = cloth ? 169 : 171;      // where the new label is, for the scanner
+    const arriving = (cloth ? roll(176, 51, 'b') : carton(146, 34, { print: logo(4, 12, 17) })) + barcode(at, 52, 'box-label--new');
     return svg('0 0 320 150', `
       <path class="floor" d="M6 142h308"/>
-      ${roll(66, 25.4, 'c')}${roll(97, 25.4, 'b')}${roll(128, 25.4, 'e')}
-      ${roll(50.5, 51, 'a')}${roll(81.5, 51, 'd')}${roll(112.5, 51, 'a')}${roll(143.5, 51, 'f')}
+      ${shelves}
       <rect class="post" x="26" y="8" width="5" height="134" rx="2"/><rect class="post" x="196" y="8" width="5" height="134" rx="2"/>
       <rect class="beam" x="22" y="66" width="183" height="5" rx="2"/><rect class="beam" x="22" y="134" width="183" height="5" rx="2"/>
-      ${carton(40)}${carton(92)}${carton(144)}
-      <g class="sto-new">${roll(176, 51, 'b')}<g transform="translate(169 52)"><rect class="box-label box-label--new" width="15" height="10" rx="1"/><path class="box-code" transform="translate(1.8 2.6)" d="M0 0v5M1.1 0v5M3 0v5M5.6 0v5M6.7 0v5M8.6 0v5M9.7 0v5M10.8 0v5"/></g></g>
-      <path class="sto-beam" d="M238 50.5L186 52.6V61.4L238 56.5Z"/><path class="sto-laser" d="M168 57h17"/>
+      ${below}
+      <g class="sto-new">${arriving}</g>
+      <path class="sto-beam" d="M238 50.5L186 52.6V61.4L238 56.5Z"/><path class="sto-laser" d="M${at - 1} 57h17"/>
       <path class="gun" transform="translate(-78 -96)" d="M316 146a6 6 0 0 1 6-6h26a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-5l-3 32a3 3 0 0 1-3 2.7h-4a3 3 0 0 1-3-3.2l2.4-31.5H322a6 6 0 0 1-6-6z"/><path class="gun-window" d="M238.5 50v8"/>
       <g class="pop" style="--d:1.9s" filter="url(#shTiny)"><rect class="chip" x="236" y="10" width="62" height="20" rx="10"/><circle class="tick" cx="247" cy="20" r="6"/><path class="tick-mark" d="M244.3 20.2l1.9 1.9 3.6-3.9"/><text class="chip-txt" x="257" y="22.4">In stock</text></g>`);
   };
