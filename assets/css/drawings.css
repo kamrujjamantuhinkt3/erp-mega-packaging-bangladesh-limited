@@ -1,0 +1,668 @@
+/* =====================================================================
+   Mega Packaging ERP: the drawings (drawings.js) and how they move.
+
+   Each part's resting style is the finished picture; the keyframes only
+   say where it starts. So workspace.js can play a drawing as often as it
+   likes, by putting .is-playing on its button, and anyone who asks for
+   less motion simply sees the finished picture. A play lasts 2.8 s.
+   Colours marked var(--...) are the company's own, from workspace.css.
+   ===================================================================== */
+
+@keyframes pop      { from { opacity: 0; transform: scale(.3); } }
+@keyframes write-in { from { opacity: 0; transform: translateX(-5px); } }
+@keyframes grow-x   { from { transform: scaleX(0); } }
+@keyframes grow-up  { from { transform: scaleY(0); } }
+@keyframes draw     { from { stroke-dashoffset: 1.02; } }
+
+.pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.is-playing .pop {
+  animation: pop .42s cubic-bezier(.3, 1.5, .5, 1) backwards;
+  animation-delay: var(--d);
+}
+
+.is-playing .write {
+  animation: write-in .35s var(--ease-out) backwards;
+  animation-delay: var(--d);
+}
+
+/* ---------------------------------------------------------------------
+   Paper, pens, stamps, notes
+   --------------------------------------------------------------------- */
+
+.slip        { fill: #fff; stroke: #e2e7ef; stroke-width: .9; }
+.slip-hole   { fill: #eef2f5; stroke: #d5dce2; stroke-width: .8; }
+.slip-perf   { fill: none; stroke: #cbd4dc; stroke-width: 1.1; stroke-dasharray: 2.2 3; }
+.slip-rule   { fill: none; stroke: #e6ebef; stroke-width: 1; }
+.slip-rule--sum { stroke: var(--deep); stroke-width: .8; }
+.slip-bar    { fill: #dde3ea; }
+.slip-bar--ink { fill: #b6c0cf; }
+.slip-line   { fill: none; stroke: #d5dce2; stroke-width: .8; stroke-dasharray: 1.4 1.8; }
+.slip-line--sign { stroke: var(--deep); stroke-dasharray: none; }
+
+.slip-title {
+  font: 800 8px var(--font-head);
+  letter-spacing: .09em;
+  fill: var(--ink);
+}
+
+.slip-sub {
+  font: 500 4.9px var(--font-body);
+  fill: #66708a;
+}
+
+.slip-lbl {
+  font: 700 4.5px var(--font-head);
+  letter-spacing: .09em;
+  fill: #66708a;
+}
+
+.slip-sign {
+  fill: none;
+  stroke: #1b2a6b;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pen-body { fill: var(--device); }
+.pen-gold { fill: #c7a560; }
+.pen-nib  { fill: #b8c2d1; }
+
+.tick      { fill: #16a34a; }
+.tick-mark { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.amount      { stroke-width: .9; }
+.amount--in  { fill: var(--in-soft); stroke: var(--in-line); }
+.amount--out { fill: var(--out-soft); stroke: var(--out-line); }
+.amount-tk   { font: 700 12px var(--font-bn); }
+.amount-tk--in   { fill: var(--in); }
+.amount-tk--out  { fill: var(--out); }
+.amount-bar--in  { fill: #74bd8c; }
+.amount-bar--out { fill: #d98b79; }
+
+.is-playing .amount-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: grow-x .45s var(--ease-out) .65s backwards;
+}
+
+/* Taka notes (the same notes as the preloader's) */
+.nt--1000 { --note: #7c4dab; --tint: #f3ebfa; --dark: #4a1f73; }
+.nt--500  { --note: #3c8a5d; --tint: #e7f4ec; --dark: #1f5a3a; }
+.nt--100  { --note: #3a6db5; --tint: #e6eef9; --dark: #1f4682; }
+
+.nt-body   { fill: var(--tint); stroke: var(--note); stroke-width: 1.2; }
+.nt-frame  { fill: none; stroke: var(--note); stroke-width: .8; opacity: .7; }
+.nt-thread { fill: var(--note); opacity: .5; }
+.nt-rose   { fill: none; stroke: var(--note); stroke-width: .7; opacity: .5; }
+
+.nt-bank {
+  font: 700 6px var(--font-head);
+  letter-spacing: .14em;
+  fill: var(--note);
+}
+
+.nt-bn,
+.nt-words {
+  font: 600 6.6px var(--font-bn);
+  fill: var(--note);
+}
+
+.nt-tk {
+  font: 700 20px var(--font-bn);
+  fill: var(--dark);
+}
+
+.nt-val {
+  font: 800 25px var(--font-head);
+  letter-spacing: -.01em;
+  fill: var(--dark);
+}
+
+/* money comes in from outside and settles behind the receipt ... */
+.cash {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.is-playing .cash--in {
+  animation: cash-in .75s cubic-bezier(.2, .8, .25, 1.04) backwards;
+  animation-delay: var(--d);
+}
+
+@keyframes cash-in {
+  from { opacity: 0; transform: translate(52px, -64px) rotate(6deg); }
+  40%  { opacity: 1; }
+}
+
+/* ... and goes out from behind the voucher */
+.is-playing .cash--out {
+  animation: cash-out .8s cubic-bezier(.3, .6, .2, 1) backwards;
+  animation-delay: var(--d);
+}
+
+@keyframes cash-out {
+  from { transform: translate(-70px, 58px) rotate(-6deg); }
+}
+
+/* the rubber stamp comes down last */
+.stamp {
+  opacity: .92;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(var(--r)) scale(1);
+}
+
+.stamp--in  { --stamp: var(--in); }
+.stamp--out { --stamp: var(--out); }
+
+.stamp rect {
+  fill: rgba(255, 255, 255, .72);
+  stroke: var(--stamp);
+  stroke-width: 2;
+}
+
+.stamp .stamp-inner {
+  fill: none;
+  stroke-width: .8;
+}
+
+.stamp text {
+  font: 800 11.5px var(--font-head);
+  letter-spacing: .08em;
+  fill: var(--stamp);
+}
+
+.is-playing .stamp {
+  animation: stamp-down .4s cubic-bezier(.3, 1.25, .5, 1) 1.15s backwards;
+}
+
+@keyframes stamp-down {
+  from { opacity: 0; transform: rotate(calc(var(--r) * 2.2)) scale(2.1); }
+}
+
+/* no forms yet: the outline of one */
+.blank       { fill: #fff; stroke: var(--line-strong); stroke-width: 1.6; stroke-dasharray: 5 5; }
+.blank-lines { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; }
+.blank-logo  { opacity: .45; }
+
+/* ---------------------------------------------------------------------
+   Accounts
+   --------------------------------------------------------------------- */
+
+.st-title {
+  font: 800 8.6px var(--font-head);
+  letter-spacing: .06em;
+  fill: var(--ink);
+}
+
+.st-sub {
+  font: 500 5.6px var(--font-body);
+  fill: #66708a;
+}
+
+.st-head { fill: var(--device); }
+
+.st-col {
+  font: 700 4.7px var(--font-head);
+  letter-spacing: .06em;
+  fill: #fff;
+}
+
+.st-in  { fill: #8fcba3; }
+.st-out { fill: #e0a193; }
+.st-bal { fill: var(--balance); }
+.st-in--sum  { fill: var(--in); }
+.st-out--sum { fill: var(--out); }
+.st-bal--sum { fill: var(--deep); }
+
+.st-sum {
+  font: 800 6px var(--font-head);
+  letter-spacing: .08em;
+  fill: var(--ink);
+}
+
+.st-total {
+  fill: none;
+  stroke: var(--deep);
+  stroke-width: 1.1;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+}
+
+.is-playing .st-total {
+  animation: draw .35s ease-out backwards;
+  animation-delay: var(--d);
+}
+
+.calc        { fill: var(--device); }
+.calc-screen { fill: var(--glass); }
+.calc-bar    { fill: var(--balance); }
+.calc-sign   { fill: none; stroke: var(--device); stroke-width: 1.3; stroke-linecap: round; }
+
+.calc-tk {
+  font: 700 13px var(--font-bn);
+  fill: var(--device);
+}
+
+.calc-keys rect    { fill: var(--key); }
+.calc-keys .calc-op { fill: var(--key-op); }
+.calc-keys .calc-eq { fill: #ffb547; }
+
+/* each key is pressed as its line is written */
+.is-playing .calc-key {
+  animation: press .24s ease-in-out;
+  animation-delay: var(--d);
+}
+
+@keyframes press {
+  50% { transform: translateY(1.6px); fill: #fff; }
+}
+
+.is-playing .calc-bar {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: key-in 1.3s steps(4, end) .15s backwards;
+}
+
+@keyframes key-in {
+  from { transform: scaleX(0); }
+}
+
+/* the notes fan out, coins drop onto their stacks */
+.acc-note {
+  transform-box: view-box;
+  transform-origin: 126px 96px;
+  transform: rotate(var(--a)) translateY(0);
+}
+
+.is-playing .acc-note {
+  animation: acc-fan .6s cubic-bezier(.2, .9, .3, 1.12) backwards;
+  animation-delay: var(--d);
+}
+
+@keyframes acc-fan {
+  from { opacity: 0; transform: rotate(0deg) translateY(12px); }
+}
+
+.coin-edge { fill: #b98a2c; stroke: #a07722; stroke-width: .5; }
+.coin-face { fill: #ecc76c; stroke: #c99a3a; stroke-width: .6; }
+.coin-ring { fill: none; stroke: #c99a3a; stroke-width: .7; }
+
+.is-playing .acc-coin {
+  animation: coin-drop .32s cubic-bezier(.5, 0, .9, .6) backwards;
+  animation-delay: var(--d);
+}
+
+@keyframes coin-drop {
+  from { opacity: 0; transform: translateY(-34px); }
+  30%  { opacity: 1; }
+}
+
+.book-title {
+  font: 800 6.2px var(--font-head);
+  letter-spacing: .12em;
+  fill: var(--ink);
+}
+
+/* ---------------------------------------------------------------------
+   Commercial
+   --------------------------------------------------------------------- */
+
+.usd-body  { fill: #e9f2e4; stroke: #4f7f4a; stroke-width: 1; }
+.usd-frame { fill: none; stroke: #6f9a69; stroke-width: .7; }
+.usd-seal  { fill: none; stroke: #6f9a69; stroke-width: .8; }
+.usd-sym   { font: 800 15px var(--font-head); fill: #2f5d2b; }
+.usd-den   { font: 800 8px var(--font-head); fill: #2f5d2b; }
+.usd-txt   { font: 700 3.8px var(--font-head); letter-spacing: .16em; fill: #4f7f4a; }
+.usd-coin  { fill: #2f6b3a; }
+.usd-coin-rim { fill: none; stroke: rgba(255, 255, 255, .45); stroke-width: 1; }
+.usd-coin-sym { font: 800 11px var(--font-head); fill: #fff; }
+
+.is-playing .com-usd {
+  animation: slide-in .55s var(--ease-out) backwards;
+  animation-delay: var(--d);
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-18px); }
+}
+
+.com-coin {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleX(1) scaleY(1);
+}
+
+.is-playing .com-coin {
+  animation: com-coin .75s ease-out .18s backwards;
+}
+
+@keyframes com-coin {
+  0%  { opacity: 0; transform: scaleX(.1) scaleY(.6); }
+  40% { opacity: 1; transform: scaleX(-1) scaleY(1); }
+  70% { transform: scaleX(.4) scaleY(1); }
+}
+
+.lc-emblem     { fill: var(--deep); }
+.lc-emblem-ico { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.lc-title      { font: 800 6px var(--font-head); letter-spacing: .1em; fill: var(--ink); }
+.lc-sub        { font-size: 4.2px; }
+.lc-lbl        { font: 700 4.1px var(--font-head); letter-spacing: .12em; fill: #66708a; }
+.lc-val        { font: 600 5.4px var(--font-body); fill: var(--ink); }
+.lc-amount     { fill: var(--brand-soft); stroke: var(--brand-line); stroke-width: .8; }
+.lc-amount-bar { fill: var(--brand); }
+.lc-usd        { font: 800 8.4px var(--font-head); fill: var(--brand); }
+
+.is-playing .lc-amount-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: key-in .6s steps(10, end) .66s backwards;
+}
+
+.com-sign {
+  fill: none;
+  stroke: #1b2a6b;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+}
+
+.is-playing .com-sign--name { animation: draw .8s ease-in-out 1s backwards; }
+.is-playing .com-sign--line { animation: draw .3s ease-out 1.84s backwards; }
+
+.com-stamp {
+  opacity: .92;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-12deg) scale(1);
+}
+
+.com-stamp rect        { fill: none; stroke: #c62828; stroke-width: 1.8; }
+.com-stamp .com-stamp-in { stroke-width: .7; }
+.com-stamp text        { font: 800 6.6px var(--font-head); letter-spacing: .08em; fill: #c62828; }
+.com-stamp .com-stamp-by { font: 700 3.8px var(--font-head); letter-spacing: .2em; }
+
+.is-playing .com-stamp {
+  animation: com-stamp .42s cubic-bezier(.3, 1.3, .5, 1) 2.14s backwards;
+}
+
+@keyframes com-stamp {
+  from { opacity: 0; transform: rotate(-28deg) scale(2.1); }
+}
+
+/* ---------------------------------------------------------------------
+   Marketing
+   --------------------------------------------------------------------- */
+
+.mkt-phone { fill: #fff; stroke: var(--device); stroke-width: 2.2; }
+.mkt-notch { fill: var(--device); }
+.mkt-name  { font: 700 5px var(--font-body); fill: var(--ink); }
+.mkt-meta  { font: 500 4.2px var(--font-body); fill: #66708a; }
+.mkt-media { fill: var(--brand-soft); }
+
+.fold-1 { fill: var(--deep); }
+.fold-2 { fill: var(--sky); }
+.fold-3 { fill: var(--brand); }
+.fold-edge { fill: none; stroke: rgba(255, 255, 255, .45); stroke-width: .8; }
+
+.is-playing .folded path {
+  animation: write-in .4s var(--ease-out) backwards;
+}
+
+.is-playing .folded .fold-2 { animation-delay: .12s; }
+.is-playing .folded .fold-3 { animation-delay: .24s; }
+.is-playing .folded .fold-edge { animation-delay: .34s; }
+
+.mkt-like {
+  fill: #e11d48;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.is-playing .mkt-like {
+  animation: mkt-like .6s ease-out .25s backwards;
+}
+
+@keyframes mkt-like {
+  0%  { fill: #c4ccd8; transform: scale(1); }
+  45% { fill: #e11d48; transform: scale(1.45); }
+}
+
+.mkt-ico { fill: none; stroke: #8a94a6; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.mkt-bars rect {
+  fill: var(--brand);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.mkt-bars rect:last-child { fill: var(--sky); }
+
+.is-playing .mkt-bars rect {
+  animation: grow-up .5s cubic-bezier(.2, .8, .3, 1) backwards;
+  animation-delay: var(--d);
+}
+
+.mkt-float {
+  opacity: 0;
+  fill: #e11d48;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.is-playing .mkt-float {
+  animation: mkt-float 1.1s ease-out backwards;
+  animation-delay: var(--d);
+}
+
+@keyframes mkt-float {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.6); }
+  20%  { opacity: .95; }
+  100% { opacity: 0; transform: translate(var(--fx), -44px) scale(1.15); }
+}
+
+.mkt-dot,
+.mkt-heart { fill: #e11d48; }
+.mkt-thumb { fill: var(--brand); }
+.mkt-white { fill: #fff; }
+.mkt-white-line { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.chip     { fill: #fff; }
+.chip-txt { font: 600 6.4px var(--font-body); fill: var(--ink); }
+.chip-ico { fill: none; stroke: var(--brand); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.chip-up  { fill: none; stroke: #16a34a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------------------------------------------------------------------
+   Production: the loom. One play is four passes of the shuttle and
+   exactly one repeat of the cloth's pattern (24), so it ends as it began.
+   --------------------------------------------------------------------- */
+
+.floor { fill: none; stroke: var(--line-strong); stroke-width: 1.2; }
+.post  { fill: var(--device); }
+.beam  { fill: var(--device-2); }
+
+.warp {
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 1;
+}
+
+.warp--odd { stroke: var(--brand-line); }
+
+.heddle rect { fill: #a9b4bd; }
+.heddle--a { transform: translateY(-3px); }
+.heddle--b { transform: translateY(3px); }
+
+.is-playing .heddle--a { animation: heddle-a 2.8s ease-in-out; }
+.is-playing .heddle--b { animation: heddle-b 2.8s ease-in-out; }
+
+@keyframes heddle-a {
+  0%, 22%, 50%, 72%, 100% { transform: translateY(-3px); }
+  27%, 47%, 77%, 95%      { transform: translateY(5px); }
+}
+
+@keyframes heddle-b {
+  0%, 22%, 50%, 72%, 100% { transform: translateY(3px); }
+  27%, 47%, 77%, 95%      { transform: translateY(-5px); }
+}
+
+.reed rect  { fill: #8b97a1; }
+.reed-dents { fill: none; stroke: #b6c0c8; stroke-width: .7; }
+
+/* the reed beats each new thread home */
+.is-playing .reed {
+  animation: reed 2.8s ease-in-out;
+}
+
+@keyframes reed {
+  0%, 20%, 28%, 45%, 53%, 70%, 78%, 93%, 100% { transform: translateY(0); }
+  24%, 49%, 74%, 97% { transform: translateY(5px); }
+}
+
+.shuttle path { fill: #d9a869; stroke: #8a5f2c; stroke-width: .8; stroke-linejoin: round; }
+.shuttle rect { fill: var(--sky); }
+
+.is-playing .shuttle {
+  animation: shuttle 2.8s cubic-bezier(.45, 0, .55, 1);
+}
+
+@keyframes shuttle {
+  0%        { transform: translateX(0); }
+  20%, 28%  { transform: translateX(146px); }
+  45%, 53%  { transform: translateX(0); }
+  70%, 78%  { transform: translateX(146px); }
+  93%, 100% { transform: translateX(0); }
+}
+
+.cloth { fill: var(--cloth); }
+.cloth-warp rect { fill: var(--brand); opacity: .34; }
+.cloth-warp path { fill: none; stroke: var(--deep); stroke-width: 1; opacity: .55; }
+.cloth-weft rect { fill: var(--brand); opacity: .34; }
+.cloth-weft path { fill: none; stroke: var(--deep); stroke-width: 1; opacity: .55; }
+
+.is-playing .cloth-weft {
+  animation: cloth-on 2.8s ease-in-out;
+}
+
+@keyframes cloth-on {
+  0%, 23%  { transform: translateY(0); }
+  28%, 48% { transform: translateY(6px); }
+  53%, 73% { transform: translateY(12px); }
+  78%, 96% { transform: translateY(18px); }
+  100%     { transform: translateY(24px); }
+}
+
+.roll-cloth { fill: var(--brand); }
+.roll-turn path { fill: none; stroke: rgba(255, 255, 255, .3); stroke-width: 1; }
+
+.is-playing .roll-turn {
+  animation: roll-turn 2.8s ease-in-out;
+}
+
+@keyframes roll-turn {
+  0%, 23%  { transform: translateY(0); }
+  28%, 48% { transform: translateY(5px); }
+  53%, 73% { transform: translateY(10px); }
+  78%, 96% { transform: translateY(15px); }
+  100%     { transform: translateY(20px); }
+}
+
+.cone--a { fill: var(--brand); }
+.cone--b { fill: var(--sky); }
+.cone--c { fill: #eef3ef; }
+.cone--d { fill: #e6c35c; }
+.cone path { stroke: rgba(0, 0, 0, .14); stroke-width: .5; }
+.cone .cone-thread { fill: none; stroke: rgba(0, 0, 0, .2); stroke-width: .8; stroke-dasharray: 3 1.4; }
+
+.is-playing .cone-thread {
+  animation: spin-thread .35s linear 7;
+}
+
+@keyframes spin-thread {
+  to { stroke-dashoffset: -4.4; }
+}
+
+.crate      { fill: #c9965a; }
+.crate-line { fill: none; stroke: #a8783f; stroke-width: 1; }
+
+.loom-screen { fill: var(--glass); }
+.loom-wave   { fill: none; stroke: var(--brand); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.led         { fill: #4ade80; }
+
+.is-playing .led {
+  animation: blink .7s ease-in-out 4;
+}
+
+@keyframes blink {
+  50% { opacity: .25; }
+}
+
+.stand-roll--a { fill: var(--brand); }
+.stand-roll--b { fill: var(--sky); }
+.stand-top     { fill: #f3f6f4; stroke: rgba(0, 0, 0, .16); stroke-width: .6; }
+
+/* ---------------------------------------------------------------------
+   Store
+   --------------------------------------------------------------------- */
+
+.cloth-roll circle,
+.cloth-roll path { stroke: rgba(0, 0, 0, .12); stroke-width: .6; }
+.cloth-roll .turn { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1.1; }
+.cloth-roll .core { fill: #fff; }
+.cloth-roll--a { fill: var(--brand); }
+.cloth-roll--b { fill: var(--sky); }
+.cloth-roll--c { fill: #e6c35c; }
+.cloth-roll--d { fill: #3d7ea6; }
+.cloth-roll--e { fill: #c9705f; }
+.cloth-roll--f { fill: var(--deep); }
+
+.box-front { fill: #c9965a; }
+.box-flap  { fill: #ddb176; }
+.box-tape  { fill: var(--brand); }
+.box-label { fill: #fff; }
+.box-code  { fill: none; stroke: var(--ink); stroke-width: .7; }
+
+.is-playing .sto-new {
+  animation: sto-new .75s cubic-bezier(.2, .8, .3, 1.05) .1s backwards;
+}
+
+@keyframes sto-new {
+  from { opacity: 0; transform: translateX(64px); }
+  60%  { opacity: 1; }
+}
+
+.gun        { fill: var(--device); }
+.gun-window { fill: none; stroke: #ef4444; stroke-width: 2; stroke-linecap: round; }
+.sto-beam   { opacity: 0; fill: rgba(239, 68, 68, .18); }
+.sto-laser  { opacity: 0; fill: none; stroke: #ef4444; stroke-width: 1.2; stroke-linecap: round; }
+
+.is-playing .sto-beam  { animation: sto-beam 1s ease-in-out .9s; }
+.is-playing .sto-laser { animation: sto-laser 1s ease-in-out .9s; }
+
+@keyframes sto-beam {
+  15%, 80% { opacity: 1; }
+}
+
+@keyframes sto-laser {
+  0%   { opacity: 0; transform: translateY(-3.5px); }
+  15%  { opacity: 1; }
+  50%  { transform: translateY(3.5px); }
+  80%  { opacity: 1; transform: translateY(-2px); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+
+/* the label reads: a green flash */
+.is-playing .box-label--new {
+  animation: label-read .6s ease-out 1.75s;
+}
+
+@keyframes label-read {
+  30% { fill: #bbf7d0; }
+}

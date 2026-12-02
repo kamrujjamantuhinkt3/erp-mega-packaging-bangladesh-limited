@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" class="is-checking" data-company="afitex">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>Marketing Department · Afi Tex Industries</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/afitex-icon.svg">
+  <link rel="apple-touch-icon" href="../assets/images/afitex-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Loaded without blocking, so the page still opens if the internet is down -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../assets/css/workspace.css">
+  <link rel="stylesheet" href="../assets/css/drawings.css">
+  <!-- Only a Afi Tex Industries user who may open this department gets past this line -->
+  <script src="../assets/js/auth.js"></script>
+  <script>Auth.guard('afitex', 'marketing');</script>
+  <script src="../assets/js/drawings.js" defer></script>
+  <script src="marketing-links.js" defer></script>
+  <script src="../assets/js/department.js" defer></script>
+  <script src="../assets/js/workspace.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="topbar__brand" href="index.html" aria-label="Afi Tex Industries Limited: all departments">
+      <img src="../assets/images/afitex-logo.svg" width="1200" height="1200" alt="">
+      <span>
+        <b>Afi Tex ERP</b>
+        <small>Afi Tex Industries Limited</small>
+      </span>
+    </a>
+    <div class="topbar__user">
+      <span class="topbar__email" id="userEmail"></span>
+      <button class="signout" type="button" id="signOut">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 8.5V5.8A1.8 1.8 0 0 0 12.7 4H5.8A1.8 1.8 0 0 0 4 5.8v12.4A1.8 1.8 0 0 0 5.8 20h6.9a1.8 1.8 0 0 0 1.8-1.8v-2.7M10 12h10M17 9l3 3-3 3"/></svg>
+        <span>Sign out</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <header class="head">
+      <div class="head__main">
+        <a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>All departments</a>
+        <h1 class="head__title">Marketing Department<span class="rule" aria-hidden="true"><i></i><i></i></span></h1>
+        <p class="head__lead" id="lead">Record today's entries, or open a report.</p>
+      </div>
+      <div class="today">
+        <span class="leaf leaf--today" aria-hidden="true"><i data-period="month"></i><b data-period="day"></b></span>
+        <time class="today__text" id="today"><b id="todayDate"></b><span id="todayTime"></span></time>
+      </div>
+    </header>
+
+    <!-- The forms and reports are listed in marketing-links.js; assets/js/department.js puts them in here -->
+    <div class="panels">
+      <section class="panel" aria-labelledby="formsTitle">
+        <header class="panel__head">
+          <h2 class="panel__title" id="formsTitle">Entry Forms</h2>
+          <p class="panel__lead">Record the department's entries.</p>
+        </header>
+        <div class="forms" id="forms"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="reportsTitle">
+        <header class="panel__head">
+          <h2 class="panel__title" id="reportsTitle">Reports &amp; Information Desk</h2>
+          <p class="panel__lead">Look up the department's records.</p>
+        </header>
+        <div class="desk" id="desk" data-drawing="marketing"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">© <span id="year">2026</span> Afi Tex Industries Limited</footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+</body>
+</html>

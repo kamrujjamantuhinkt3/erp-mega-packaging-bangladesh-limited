@@ -20,8 +20,8 @@
     document.documentElement.classList.add('js');
     // Safety net: never leave the page covered if preloader.js fails to load
     setTimeout(function () { document.body.classList.add('is-ready'); }, 16000);
-    // Already signed in on this tab: straight on to that department's page
-    if (Auth.current()) window.location.replace(Auth.current().page);
+    // Already signed in on this tab: straight on to the company's departments
+    if (Auth.current()) window.location.replace(Auth.home(Auth.current()));
   </script>
   <script src="assets/js/preloader.js" defer></script>
   <script src="assets/js/login.js" defer></script>
@@ -427,11 +427,11 @@
 
       <p class="brand__secure reveal" style="--i:5">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-        <span>Every department signs in to its own workspace.</span>
+        <span>Every company signs in to its own workspace.</span>
       </p>
     </aside>
 
-    <!-- Sign-in side: email and password, then that department's own page -->
+    <!-- Sign-in side: email and password, then that company's departments -->
     <section class="auth">
       <div class="auth__top reveal" style="--i:1">
         <span class="clock" title="Your local date and time">
@@ -462,7 +462,7 @@
               <label class="field__label" for="email">Email</label>
               <div class="field__control">
                 <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                <input class="field__input" id="email" name="email" type="email" placeholder="department@mpbl.com" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="signinAlert" required>
+                <input class="field__input" id="email" name="email" type="email" placeholder="company@mpbl.com" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="signinAlert" required>
               </div>
             </div>
 
@@ -495,7 +495,7 @@
 
             <p class="pane__note reveal" style="--i:7">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span>Use your department's own email and password.</span>
+              <span>Use your company's own email and password.</span>
             </p>
           </div>
         </form>

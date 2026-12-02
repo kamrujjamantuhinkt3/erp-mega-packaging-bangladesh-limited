@@ -1,5 +1,5 @@
 /* Mega Packaging ERP: sign-in page
-   Email and password, checked by auth.js, then on to that department's own page. */
+   Email and password, checked by auth.js, then on to that company's departments. */
 (() => {
   'use strict';
 
@@ -155,7 +155,7 @@
     await wait(reduceMotion ? 300 : 1550);
     body.classList.add('is-leaving');
     await wait(reduceMotion ? 0 : 450);
-    window.location.assign(user.page);
+    window.location.assign(Auth.home(user));
   }
 
   /* ---------- After the preloader ---------- */

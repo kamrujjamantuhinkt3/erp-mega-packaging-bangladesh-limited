@@ -1,30 +1,40 @@
-/* Mega Packaging ERP: who may sign in, and to which department.
+/* Mega Packaging ERP: who may sign in, to which company, and to which of its departments.
 
    There is no server, so this file does the checking in the visitor's own browser.
-   It keeps each department on its own page, but it is not a lock: anyone who knows
-   how can read these files. What really keeps one department out of another's
-   figures is how each Google Sheet is shared (see accounts-links.js). */
+   It keeps each company on its own pages, but it is not a lock: anyone who knows how
+   can read these files. What really keeps one company or department out of another's
+   figures is how each Google Sheet is shared (see the ...-links.js files). */
 const Auth = (() => {
   'use strict';
 
-  /* One entry for each department's sign-in.
+  /* One entry for each sign-in. `company` is the name of its folder, and `departments`
+     are the pages in that folder it may open: take one out, and that user no longer
+     sees it.
 
-     To add a department, or to change a password:
+     To add a user, or to change a password:
        1. open login.html in the browser, press F12 and choose Console
-       2. run:  await Auth.makeKey('marketing@mpbl.com', 'the password')
+       2. run:  await Auth.makeKey('someone@mpbl.com', 'the password')
        3. copy the result into `key` below
      The password itself is never written here, because anyone can open this file. */
   const USERS = [
     {
-      department: 'accounts',
-      name: 'Accounts Department',
       email: 'accounts@mpbl.com',
       key: '0a27041d1f656385e230f8aa44eea89672061af60d9d8796f6e5339549abd60d',
-      page: 'accounts.html',
+      name: 'Mega Packaging',
+      company: 'mega',
+      departments: ['accounts', 'commercial'],
+    },
+    {
+      email: 'afitex@mpbl.com',
+      key: '2f80a55714bd3f9e6d1015be7d6cdc16837f910e4079a52cf2c59e5e367c84b8',
+      name: 'Afi Tex Industries',
+      company: 'afitex',
+      departments: ['accounts', 'marketing', 'production', 'store'],
     },
   ];
 
   const SESSION = 'mpbl-erp-user';   // kept until the browser tab is closed
+  const ROOT = new URL('../../', document.currentScript.src).href;   // where the ERP lives, whichever page this is
 
   /* Turns an email and password into a key. It only works one way, and is slow on
      purpose, so the password can't practically be worked back out of the key. */
@@ -40,7 +50,7 @@ const Auth = (() => {
     return Array.from(new Uint8Array(bits), (byte) => byte.toString(16).padStart(2, '0')).join('');
   }
 
-  /** The department's entry when the email and password are right, otherwise null */
+  /** The user's entry when the email and password are right, otherwise null */
   async function signIn(email, password) {
     const address = email.trim().toLowerCase();
     const user = USERS.find((entry) => entry.email === address);
@@ -61,22 +71,32 @@ const Auth = (() => {
     }
   }
 
+  /** A user's first page: their company's departments */
+  const home = (user) => `${ROOT}${user.company}/index.html`;
+
   function signOut() {
     try {
-      sessionStorage.removeItem(SESSION);
+      sessionStorage.clear();
     } catch (error) { /* nothing was stored */ }
-    window.location.replace('login.html');
+    window.location.replace(`${ROOT}login.html`);
   }
 
-  /** The first thing on every department page: shows it to that department only.
-      Another department goes to its own page; anyone else goes to the sign-in. */
-  function guard(department) {
+  /** The first thing on every company page: shows it only to a user of that company who
+      may open that department. Any other user goes to their own company; anyone who
+      isn't signed in goes to the sign-in. */
+  let watching = false;
+  function guard(company, department) {
     const user = current();
-    const allowed = user !== null && user.department === department;
+    const allowed = user !== null && user.company === company
+      && (department === undefined || user.departments.includes(department));
     document.documentElement.classList.toggle('is-checking', !allowed);
-    if (!allowed) window.location.replace(user ? user.page : 'login.html');
+    if (!allowed) window.location.replace(user ? home(user) : `${ROOT}login.html`);
+
+    // and again when the page comes back with the browser's Back button
+    if (!watching) window.addEventListener('pageshow', (event) => { if (event.persisted) guard(company, department); });
+    watching = true;
     return allowed;
   }
 
-  return { makeKey, signIn, current, signOut, guard };
+  return { makeKey, signIn, current, home, signOut, guard };
 })();

@@ -1,7 +1,7 @@
 /* =====================================================================
    Mega Packaging ERP: sign-in page
-   Each department signs in with its own email and password, then goes
-   on to its own page. Light and calm, like the preloader.
+   Each company signs in with its own email and password, then goes on
+   to its own departments. Light and calm, like the preloader.
    ===================================================================== */
 
 :root {
@@ -736,7 +736,7 @@ input {
   padding: 18px 0 8px;
 }
 
-/* the department's name stays on one line */
+/* the company's name stays on one line */
 .pane--done .pane__title span {
   white-space: nowrap;
 }
@@ -890,7 +890,7 @@ input {
 }
 
 /* ---------------------------------------------------------------------
-   Entrance (as the preloader opens) and exit (to the department's page)
+   Entrance (as the preloader opens) and exit (to the company's page)
    --------------------------------------------------------------------- */
 
 .js body:not(.is-ready) {
