@@ -26,7 +26,7 @@ const Auth = (() => {
     },
     {
       email: 'afitex@mpbl.com',
-      key: '2f80a55714bd3f9e6d1015be7d6cdc16837f910e4079a52cf2c59e5e367c84b8',
+      key: '03a791d29a9421d2d18319c386f9761235d1dc8fc4183da5a53e76c33c2a8d68',
       name: 'Afi Tex Industries',
       company: 'afitex',
       departments: ['accounts', 'marketing', 'production', 'store'],
