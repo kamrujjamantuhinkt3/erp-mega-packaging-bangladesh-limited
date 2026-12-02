@@ -1137,6 +1137,11 @@ button.cover:hover {
   .depts--two .go {
     margin: 0;
   }
+
+  .depts--two .dept__stage {
+    min-height: 220px;
+    padding: 16px 14px;
+  }
 }
 
 @media (max-width: 1000px) {
