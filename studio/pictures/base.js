@@ -8,7 +8,7 @@ const setStage = ({ center = [0, 0.5, 0], view = 3.4, shift = 0.19, drop = 0, az
   const back = new THREE.Vector3(Math.sin(A) * Math.cos(E), Math.sin(E), Math.cos(A) * Math.cos(E)), right = new THREE.Vector3(Math.cos(A), 0, -Math.sin(A)), up = back.clone().cross(right);
   const focus = mid.clone().addScaledVector(right, -shift * view * aspect).addScaledVector(up, drop * view); camera.position.copy(focus).addScaledVector(back, dist);
   const g = ground(scene, o.inner || '#edf3fc', o.outer || '#d3e1f6'); g.position.set(focus.x, 0, focus.z);
-  return { scene, camera, focus, center: mid, radius: o.radius || 4.5, lens: o.lens ?? 0.05, key: o.key, sky: o.sky, right, up };
+  return { scene, camera, focus, ground: g, center: mid, radius: o.radius || 4.5, lens: o.lens ?? 0.05, key: o.key, sky: o.sky, right, up };
 };
 export const F = (g, font, x, y, text, fill = '#12204a', align = 'left', spacing = '0px') => { g.font = font; g.fillStyle = fill; g.textAlign = align; g.letterSpacing = spacing; g.fillText(text, x, y); };
 export const R = (g, x, y, w, h, r, fill) => { g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };

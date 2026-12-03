@@ -13,6 +13,26 @@
     door.closest('li').hidden = !mine.includes(door.dataset.department);
   });
 
+  /* ---------- A card leans a little towards the pointer ---------- */
+
+  if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    const LEAN = 5;      // degrees, at its edges
+    document.querySelectorAll('.door').forEach((door) => {
+      const lean = (x, y) => {
+        door.style.setProperty('--lean-x', `${(-y * LEAN).toFixed(2)}deg`);
+        door.style.setProperty('--lean-y', `${(x * LEAN).toFixed(2)}deg`);
+      };
+      const place = door.closest('li');      // it doesn't lean itself, so it can be measured
+      door.addEventListener('pointermove', (event) => {
+        const { left, width, bottom } = place.getBoundingClientRect();
+        const height = door.offsetHeight;
+        const within = (n) => Math.max(-1, Math.min(1, n));
+        lean(within(((event.clientX - left) / width) * 2 - 1), within(((event.clientY - (bottom - height)) / height) * 2 - 1));
+      });
+      door.addEventListener('pointerleave', () => lean(0, 0));
+    });
+  }
+
   /* ---------- The welcome ----------
      Each letter is its finished shape, uncovered along the line the pen takes through it.
      It's written once per visit: coming back from a department finds it already written,
@@ -21,7 +41,7 @@
   const hand = document.getElementById('hand');
   const ink = hand.querySelector('.hand__ink');
   const pen = hand.querySelector('.hand__pen');
-  const narrow = window.matchMedia('(max-width: 640px)');      // the company's name takes two lines
+  const narrow = window.matchMedia('(max-width: 760px)');      // the company's name takes two lines
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SEEN = 'mpbl-erp-welcomed';
   const FIRST = 0.72;           // the size of "Welcome to", next to the company's name

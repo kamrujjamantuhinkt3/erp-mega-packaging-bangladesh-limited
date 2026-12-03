@@ -33,6 +33,7 @@ export function makeStudio(canvas) {
 
   // set: { scene, camera, focus: Vector3, radius, lens, key: {dir:[x,y,z], soft, power}, sky }
   function shoot(set, samples = 192) {
+    const [FW, FH, OX, OY] = set.part || [W, H, 0, 0];   // the whole picture, and where this part of it starts
     const { scene, camera, focus, radius = 7, lens = 0.02, key = {}, sky = 0.31 } = set;
     const kd = new THREE.Vector3(...(key.dir || [-0.56, 0.88, 0.7])).normalize(); const soft = key.soft ?? 0.2; const keyPart = key.power ?? 0.66;
     if (!set.lamp) {
@@ -42,7 +43,7 @@ export function makeStudio(canvas) {
       const bounce = new THREE.HemisphereLight(0x000000, 0xdfe8f5, 0.9); scene.add(bounce);
     }
     scene.environment = env; const lamp = set.lamp; const mid = set.center || focus; lamp.target.position.copy(mid);
-    camera.aspect = W / H; camera.updateProjectionMatrix();
+    camera.aspect = FW / FH; camera.updateProjectionMatrix();
     const home = camera.position.clone(); const look = set.look || focus; if (!set.fixed) camera.lookAt(look); camera.updateMatrixWorld();
     const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
     const focusD = focus.clone().sub(home).length();
@@ -54,7 +55,7 @@ export function makeStudio(canvas) {
       if (i < nKey) { const r = Math.sqrt(halton(i + 1, 2)) * soft, t = 6.28318 * halton(i + 1, 3); dir.copy(kd).addScaledVector(a, r * Math.cos(t)).addScaledVector(b, r * Math.sin(t)).normalize(); lamp.color.setRGB(1, 0.985, 0.955); lamp.intensity = keyPart * Math.PI / kd.y * samples / nKey; }
       else { const j = i - nKey + 1; const y = halton(j, 2) * 0.97 + 0.03, t = 6.28318 * halton(j, 3), r = Math.sqrt(1 - y * y); dir.set(r * Math.cos(t), y, r * Math.sin(t)); lamp.color.setRGB(0.955, 0.985, 1.03); lamp.intensity = sky * 2 * Math.PI * samples / (samples - nKey); }
       lamp.position.copy(mid).addScaledVector(dir, radius * 3);
-      const jx = halton(i + 1, 5) - 0.5, jy = halton(i + 1, 7) - 0.5; camera.setViewOffset(W, H, jx * 1.15, jy * 1.15, W, H);
+      const jx = halton(i + 1, 5) - 0.5, jy = halton(i + 1, 7) - 0.5; camera.setViewOffset(FW, FH, OX + jx * 1.15, OY + jy * 1.15, W, H);
       if (lens) { const lr = Math.sqrt(halton(i + 1, 11)) * lens, lt = 6.28318 * halton(i + 1, 13); camera.position.copy(home).addScaledVector(right, lr * Math.cos(lt)).addScaledVector(up, lr * Math.sin(lt));
         // keep the plane of focus still: turn the camera by the same small shift
         camera.lookAt(look); }

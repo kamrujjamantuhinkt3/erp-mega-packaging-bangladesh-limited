@@ -77,14 +77,15 @@
    --------------------------------------------------------------------- */
 
 .hero {
+  --size: clamp(116px, 12.4vw, 168px);      /* the user's logo and the clock: a pair */
   background: linear-gradient(180deg, #fff, var(--page));
 }
 
 .hero__in {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(24px, 5vw, 72px);
+  gap: clamp(20px, 3.4vw, 42px);
   width: 100%;
   max-width: 1220px;
   margin: 0 auto;
@@ -212,9 +213,16 @@
   color: var(--ink);
 }
 
+/* the user's logo */
+.medal {
+  width: var(--size);
+  height: var(--size);
+  filter: drop-shadow(0 calc(var(--size) * .075) calc(var(--size) * .06) rgba(15, 29, 64, .24));
+  animation: clock-in .8s var(--ease-out) backwards;
+}
+
 /* the clock itself */
 .clock {
-  --size: clamp(196px, 19.5vw, 262px);
   position: relative;
   flex: none;
   width: var(--size);
@@ -272,7 +280,7 @@
 }
 
 .head--doors {
-  margin-bottom: clamp(16px, 2.4vh, 24px);
+  margin-bottom: 0;      /* the cards' own room above them is enough */
 }
 
 .head--doors .head__title {
@@ -280,44 +288,75 @@
 }
 
 /* ---------------------------------------------------------------------
-   The departments: each door is a picture of its work
+   The departments: each door is a picture of its work, and what's in the
+   picture rises out of the card. The part above the card's edge is a
+   picture of its own (.door__top), laid exactly over the other.
    --------------------------------------------------------------------- */
 
 .page--home {
-  padding-top: clamp(6px, 1.4vh, 16px);
+  padding-top: clamp(6px, 1.4vh, 14px);
 }
 
 .doors {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 18px 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .doors li {
+  padding-top: 11%;      /* room for what rises out of the card */
   animation: rise .7s var(--ease-out) backwards;
   animation-delay: calc(.1s + var(--i) * .07s);
+}
+
+/* a colour for each department, the same as the light in its picture */
+[data-department="accounts"]   { --accent: #95610f; }
+[data-department="marketing"]  { --accent: #c22e55; }
+[data-department="commercial"] { --accent: #0b4fbf; }
+[data-department="production"] { --accent: #0b7590; }
+[data-department="store"]      { --accent: #5649bd; }
+[data-department="hrm"]        { --accent: #177a3f; }
+
+@property --drawn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
 }
 
 .door {
   position: relative;
   display: block;
-  aspect-ratio: 912 / 528;
-  overflow: hidden;
+  --mat: 7px;
+  aspect-ratio: 912 / 480;
   border-radius: 20px;
-  background: #e6eefa;
-  box-shadow: var(--soft);
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(18, 32, 74, .08), var(--soft);
   color: inherit;
   text-decoration: none;
-  transition: transform .4s var(--ease-out), box-shadow .4s;
+  transform: perspective(1000px) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg)) translateY(var(--up, 0));
+  transition: transform .35s var(--ease-out), box-shadow .4s;
   isolation: isolate;
   container-type: inline-size;      /* the words keep their size next to the picture */
 }
 
-/* a hairline round the picture, over it */
-.door::after,
+/* the picture has a white mat round it; it's as large as the whole card, so the part above lies exactly over it */
+.door__frame {
+  position: absolute;
+  inset: var(--mat);
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.door .picture {
+  inset: calc(var(--mat) * -1);
+  width: calc(100% + var(--mat) * 2);
+  height: calc(100% + var(--mat) * 2);
+  transform-origin: 50% 100%;
+}
+
 .form-card::after {
   content: '';
   position: absolute;
@@ -325,7 +364,21 @@
   border: 1px solid rgba(18, 32, 74, .08);
   border-radius: inherit;
   pointer-events: none;
-  transition: border-color .3s;
+}
+
+/* pointed at: the ring of the Mega logo draws itself round the card, behind what rises out of it */
+.door::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  padding: 2.5px;
+  border-radius: 22px;
+  background: conic-gradient(from 225deg, #150a5c, #0b4fbf calc(var(--drawn) * .3), #29abe8 calc(var(--drawn) * .62), #0b4fbf calc(var(--drawn) * .86), #150a5c var(--drawn), transparent var(--drawn));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  z-index: 1;
+  transition: --drawn .75s var(--ease-fold);
 }
 
 .picture {
@@ -346,72 +399,106 @@ video.picture.is-shown {
   opacity: 1;
 }
 
+/* 110 of its 158 rows stand above the card, whose picture has 480. The other 48 lie over the
+   picture, so that no gap opens where they meet when both grow under the pointer. */
+.door__top {
+  position: absolute;
+  inset: auto 0 calc(432 / 480 * 100%);
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% calc(590 / 158 * 100%);      /* the foot of the card, as for the picture */
+  transition: scale .8s var(--ease-out);
+  pointer-events: none;
+}
+
 .door__text {
   position: absolute;
   inset: 0 auto auto 0;
+  z-index: 3;
   display: grid;
-  padding: 5.9cqi 0 0 6.5cqi;
+  padding: 6.2cqi 0 0 6.8cqi;
 }
 
 .door__name {
   width: min-content;
-  font: 700 max(15px, 5.15cqi)/1.24 var(--font-head);
+  font: 700 max(15px, 5.2cqi)/1.22 var(--font-head);
   letter-spacing: -.02em;
   color: var(--deep);
 }
 
+.door__name::after {
+  content: '';
+  display: block;
+  width: 7cqi;
+  height: 3px;
+  margin-top: 2.2cqi;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: width .5s var(--ease-out);
+}
+
 .door__about {
-  margin-top: 1.3cqi;
-  font-size: max(12px, 3.65cqi);
+  margin-top: 1.9cqi;
+  font-size: max(12px, 3.6cqi);
   color: #4c5975;
 }
 
 .door__go {
   position: absolute;
-  inset: auto auto 5.4cqi 6.5cqi;
-  display: grid;
-  place-items: center;
-  width: max(32px, 10.2cqi);
-  height: max(32px, 10.2cqi);
-  border-radius: 50%;
+  inset: auto auto 5.6cqi 6.8cqi;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: max(28px, 8.8cqi);
+  padding: 0 2.9cqi 0 3.9cqi;
+  border-radius: 99px;
   background: #fff;
-  box-shadow: 0 6px 14px -6px rgba(15, 29, 64, .35);
-  color: var(--brand);
-  transition: background-color .3s, color .3s;
+  box-shadow: 0 0 0 1px rgba(18, 32, 74, .05), 0 7px 14px -7px rgba(15, 29, 64, .4);
+  font-size: max(12px, 3.5cqi);
+  font-weight: 600;
+  color: var(--accent);
+  transition: background-color .3s, color .3s, gap .3s var(--ease-out);
 }
 
 .door__go svg {
-  width: 47%;
-  height: 47%;
+  width: 1.25em;
+  height: 1.25em;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.1;
+  stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform .3s var(--ease-out);
+}
+
+.door:focus-visible::before {
+  --drawn: 360deg;
 }
 
 @media (hover: hover) {
+  .door:hover::before {
+    --drawn: 360deg;
+  }
+
   .door:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--lifted);
+    --up: -5px;
+    box-shadow: 0 0 0 1px rgba(18, 32, 74, .08), var(--lifted);
   }
 
-  .door:hover::after {
-    border-color: var(--brand-line);
-  }
-
-  .door:hover .picture {
+  .door:hover .picture,
+  .door:hover .door__top {
     scale: 1.035;
   }
 
-  .door:hover .door__go {
-    background: var(--brand);
-    color: #fff;
+  .door:hover .door__name::after {
+    width: 17cqi;
   }
 
-  .door:hover .door__go svg {
-    transform: translateX(2px);
+  .door:hover .door__go {
+    gap: 10px;
+    background: var(--accent);
+    color: #fff;
   }
 }
 
@@ -1036,6 +1123,40 @@ button.reports-cover {
   }
 }
 
+/* the welcome under its pair of medals; the company's name takes two lines (home.js has the same width) */
+@media (max-width: 760px) {
+  .hero {
+    --size: clamp(104px, 30vw, 132px);
+  }
+
+  .hero__in {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    justify-items: center;
+    gap: 18px 26px;
+    padding-top: 22px;
+  }
+
+  .hero__text {
+    grid-area: 2 / 1 / auto / span 2;
+    width: 100%;
+  }
+
+  .hand {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .hand__ink {
+    aspect-ratio: 6800 / 3180;
+  }
+
+  .now {
+    justify-content: center;
+  }
+}
+
 /* the user's name takes the place of the ERP's, next to the same logo */
 @media (max-width: 780px) {
   .topbar__brand span {
@@ -1061,26 +1182,6 @@ button.reports-cover {
     white-space: normal;
   }
 
-  .hero__in {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: 22px;
-    text-align: center;
-  }
-
-  .hand {
-    width: 100%;
-    max-width: 400px;
-  }
-
-  .hand__ink {
-    aspect-ratio: 6800 / 3180;
-  }
-
-  .now {
-    justify-content: center;
-  }
-
   .hero .now {
     gap: 14px;
   }
@@ -1098,7 +1199,7 @@ button.reports-cover {
 
   .doors {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 10px;
   }
 
   .title {
