@@ -119,6 +119,7 @@
     markInvalid([]);
     signingIn = true;
     setBusy(true, 'Checking…');
+    window.Sound?.open();      // the sign-in works without its sound (sound.js)
 
     try {
       // a short minimum keeps the spinner from flashing
@@ -128,10 +129,11 @@
       ]);
 
       if (user) {
+        const sound = window.Sound?.signedIn(user);
         setBusy(false, 'Signed in');
         button.classList.add('is-success');
         await wait(reduceMotion ? 0 : 450);
-        finish(user);
+        finish(user, sound);
         return;
       }
 
@@ -148,11 +150,12 @@
 
   /* ---------- Signed in ---------- */
 
-  async function finish(user) {
+  // sound: in Firefox and Safari, a promise kept when the company's sound is over
+  async function finish(user, sound) {
     $('doneName').textContent = user.name;
     form.classList.remove('is-active');
     $('paneDone').classList.add('is-active');
-    await wait(reduceMotion ? 300 : 1550);
+    await Promise.all([wait(reduceMotion ? 300 : 1550), sound]);
     body.classList.add('is-leaving');
     await wait(reduceMotion ? 0 : 450);
     window.location.assign(Auth.home(user));
