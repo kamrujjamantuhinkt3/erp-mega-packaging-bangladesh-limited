@@ -1,3 +1,6 @@
 # upload bundles, zipped or unzipped
 *.zip
 erp-upload/
+
+# what the studio makes before it is copied into the website
+studio/pictures/out/

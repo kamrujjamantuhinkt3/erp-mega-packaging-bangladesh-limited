@@ -1,0 +1,10 @@
+// node match.js <pictures folder> <films folder> <names> : how far each film's first and last frames are from its still (0-255, mean and worst 8x8 block)
+const { chrome } = require('../kit/kit'); const fs = require('fs'); const path = require('path'); const [dir, films, names] = process.argv.slice(2);
+(async () => { const c = await chrome(path.join(__dirname, 'out'));
+  for (const n of names.split(',')) { const w = fs.readFileSync(path.join(dir, n + '.webp')).toString('base64'), m = fs.readFileSync(path.join(films, n + '.mp4')).toString('base64');
+    console.log(n.padEnd(11), Math.round(m.length * .75 / 1024) + ' KB', await c.js(`(async () => { const i = new Image(); i.src = 'data:image/webp;base64,${w}'; await i.decode(); const v = document.createElement('video'); v.muted = true; v.src = 'data:video/mp4;base64,${m}'; await new Promise((r, j) => { v.onloadeddata = r; v.onerror = () => j(new Error('cannot play')); });
+      const W = i.naturalWidth, H = i.naturalHeight; const px = (s) => { const k = new OffscreenCanvas(W, H), x = k.getContext('2d'); x.drawImage(s, 0, 0, W, H); return x.getImageData(0, 0, W, H).data; }; const a = px(i);
+      const diff = (b) => { let sum = 0, worst = 0; for (let y = 0; y < H; y += 8) for (let x = 0; x < W; x += 8) { let s = 0, k = 0; for (let q = y; q < Math.min(H, y + 8); q++) for (let p = x; p < Math.min(W, x + 8); p++) { const o = (q * W + p) * 4; s += Math.abs(a[o] + a[o+1] + a[o+2] - b[o] - b[o+1] - b[o+2]) / 3; k++; } sum += s; worst = Math.max(worst, s / k); } return (sum / W / H).toFixed(2) + '/' + worst.toFixed(1); };
+      const at = async (t) => { v.currentTime = t; await new Promise((r) => v.onseeked = r); return diff(px(v)); };
+      return v.videoWidth + 'x' + v.videoHeight + ' ' + v.duration.toFixed(2) + 's first ' + await at(0.001) + ' last ' + await at(v.duration - 0.005) + ' middle ' + await at(v.duration / 2); })()`)); }
+  await c.close(); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });

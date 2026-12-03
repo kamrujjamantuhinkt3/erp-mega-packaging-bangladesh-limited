@@ -736,9 +736,10 @@ input {
   padding: 18px 0 8px;
 }
 
-/* the company's name stays on one line */
+/* the company's name stays together; a long one takes two even lines */
 .pane--done .pane__title span {
-  white-space: nowrap;
+  display: inline-block;
+  text-wrap: balance;
 }
 
 .done-mark {

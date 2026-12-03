@@ -20,9 +20,9 @@ const Auth = (() => {
     {
       email: 'accounts@mpbl.com',
       key: '0a27041d1f656385e230f8aa44eea89672061af60d9d8796f6e5339549abd60d',
-      name: 'Mega Packaging',
+      name: 'Mega Packaging Bangladesh Limited',
       company: 'mega',
-      departments: ['accounts', 'commercial'],
+      departments: ['accounts', 'marketing', 'commercial', 'production', 'store', 'hrm'],
     },
     {
       email: 'afitex@mpbl.com',

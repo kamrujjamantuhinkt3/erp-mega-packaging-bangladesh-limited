@@ -11,16 +11,16 @@
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Loaded without blocking, so the page still opens if the internet is down.
-       Dancing Script is the hand the welcome is written in -->
-  <link rel="stylesheet" id="fontsCss" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Dancing+Script:wght@700&display=swap" media="print" onload="this.media='all'">
+  <!-- Loaded without blocking, so the page still opens if the internet is down -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../assets/css/workspace.css">
-  <link rel="stylesheet" href="../assets/css/drawings.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
   <!-- Only a Mega Packaging user gets past this line -->
   <script src="../assets/js/auth.js"></script>
   <script>Auth.guard('mega');</script>
-  <script src="../assets/js/drawings.js" defer></script>
-  <script src="../assets/js/hub.js" defer></script>
+  <script src="../assets/js/hand.js" defer></script>
+  <script src="../assets/js/home.js" defer></script>
+  <script src="../assets/js/clock.js" defer></script>
   <script src="../assets/js/workspace.js" defer></script>
 </head>
 <body>
@@ -34,7 +34,10 @@
       </span>
     </a>
     <div class="topbar__user">
-      <span class="topbar__email" id="userEmail"></span>
+      <div class="account">
+        <span class="account__icon"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15.6" r="6.6"/><path d="M6.5 39a13.5 13.5 0 0 1 27 0z"/></svg></span>
+        <span class="account__text"><b id="userName"></b><small id="userEmail"></small></span>
+      </div>
       <button class="signout" type="button" id="signOut">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 8.5V5.8A1.8 1.8 0 0 0 12.7 4H5.8A1.8 1.8 0 0 0 4 5.8v12.4A1.8 1.8 0 0 0 5.8 20h6.9a1.8 1.8 0 0 0 1.8-1.8v-2.7M10 12h10M17 9l3 3-3 3"/></svg>
         <span>Sign out</span>
@@ -42,62 +45,77 @@
     </div>
   </header>
 
-  <main class="page">
+  <main>
 
-    <!-- The welcome, written out by hand (assets/js/hub.js) -->
-    <section class="welcome">
-      <img class="welcome__logo" src="../assets/images/mega-logo-badge.webp" width="440" height="440" alt="">
-      <h1>
-        <span class="sr-only">Welcome to Mega Packaging Bangladesh Limited</span>
-        <svg class="ink" id="welcomeInk" data-wide="Welcome to|Mega Packaging Bangladesh Limited" data-narrow="Welcome to|Mega Packaging|Bangladesh Limited" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="inkFill" x1="0" x2="1" y1="0" y2="0"><stop offset="0" class="ink-a"/><stop offset="1" class="ink-b"/></linearGradient>
-            <clipPath id="inkClip1"><rect class="ink-reveal" width="0" height="0"/></clipPath>
-            <clipPath id="inkClip2"><rect class="ink-reveal" width="0" height="0"/></clipPath>
-            <clipPath id="inkClip3"><rect class="ink-reveal" width="0" height="0"/></clipPath>
-          </defs>
-          <text class="ink-line" x="0" clip-path="url(#inkClip1)"></text>
-          <text class="ink-line" x="0" clip-path="url(#inkClip2)"></text>
-          <text class="ink-line" x="0" clip-path="url(#inkClip3)"></text>
-          <circle class="ink-nib" r="4" cx="-20" cy="-20"/>
-        </svg>
-      </h1>
+    <section class="hero">
+      <div class="hero__in">
+        <div>
+          <!-- The welcome, written out by hand (assets/js/home.js) -->
+          <h1 class="hand" id="hand">
+            <span class="sr-only">Welcome to Mega Packaging Bangladesh Limited</span>
+            <svg class="hand__ink" data-wide="Welcome to|Mega Packaging Bangladesh Limited" data-narrow="Welcome to|Mega Packaging|Bangladesh Limited" aria-hidden="true" focusable="false"><defs></defs><g></g></svg>
+            <span class="hand__pen" aria-hidden="true"><img class="hand__shadow" src="../assets/pictures/mega/pen.webp" width="400" height="400" alt=""><img src="../assets/pictures/mega/pen.webp" width="400" height="400" alt=""></span>
+          </h1>
+          <div class="now">
+            <time id="clockTime"><span class="sr-only" id="clockSpoken"></span></time>
+            <span class="now__date"><b id="todayDay"></b><span id="todayDate"></span></span>
+          </div>
+        </div>
+        <div class="clock" id="clock"><img class="clock__face" src="../assets/pictures/mega/clock.webp" width="640" height="640" alt=""></div>
+      </div>
     </section>
 
-    <header class="head head--departments">
-      <div class="head__main">
+    <div class="page page--home">
+      <header class="head head--doors">
         <h2 class="head__title">Departments<span class="rule" aria-hidden="true"><i></i><i></i></span></h2>
-        <p class="head__lead">Choose a department to open its dashboard.</p>
-      </div>
-      <div class="today">
-        <span class="leaf leaf--today" aria-hidden="true"><i data-period="month"></i><b data-period="day"></b></span>
-        <time class="today__text" id="today"><b id="todayDate"></b><span id="todayTime"></span></time>
-      </div>
-    </header>
+      </header>
 
-    <!-- A door to each department; assets/js/drawings.js draws it at work -->
-    <ul class="depts depts--two">
-      <li style="--i:0">
-        <a class="dept" href="accounts.html" data-department="accounts" data-plays>
-          <span class="dept__stage"></span>
-          <span class="dept__text">
-            <span class="dept__name">Accounts Department</span>
-            <span class="dept__about">Vouchers &amp; ledgers</span>
-            <span class="go"><span class="go__label">Enter</span><svg class="go__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-          </span>
-        </a>
-      </li>
-      <li style="--i:1">
-        <a class="dept" href="commercial.html" data-department="commercial" data-plays>
-          <span class="dept__stage"></span>
-          <span class="dept__text">
-            <span class="dept__name">Commercial Department</span>
-            <span class="dept__about">LC &amp; documents</span>
-            <span class="go"><span class="go__label">Enter</span><svg class="go__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-          </span>
-        </a>
-      </li>
-    </ul>
+      <!-- A door to each department: a picture of its work, which now and then comes to life -->
+      <ul class="doors">
+        <li style="--i:0">
+          <a class="door" href="accounts.html" data-department="accounts" data-plays>
+            <img class="picture" src="../assets/pictures/mega/accounts.webp" data-film="../assets/pictures/mega/accounts.mp4" width="912" height="528" alt="">
+            <span class="door__text"><span class="door__name">Accounts Department</span><span class="door__about">Vouchers &amp; ledgers</span></span>
+            <span class="door__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+          </a>
+        </li>
+        <li style="--i:1">
+          <a class="door" href="marketing.html" data-department="marketing" data-plays>
+            <img class="picture" src="../assets/pictures/mega/marketing.webp" data-film="../assets/pictures/mega/marketing.mp4" width="912" height="528" alt="">
+            <span class="door__text"><span class="door__name">Marketing Department</span><span class="door__about">Buyers &amp; orders</span></span>
+            <span class="door__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+          </a>
+        </li>
+        <li style="--i:2">
+          <a class="door" href="commercial.html" data-department="commercial" data-plays>
+            <img class="picture" src="../assets/pictures/mega/commercial.webp" data-film="../assets/pictures/mega/commercial.mp4" width="912" height="528" alt="">
+            <span class="door__text"><span class="door__name">Commercial Department</span><span class="door__about">LC &amp; documents</span></span>
+            <span class="door__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+          </a>
+        </li>
+        <li style="--i:3">
+          <a class="door" href="production.html" data-department="production" data-plays>
+            <img class="picture" src="../assets/pictures/mega/production.webp" data-film="../assets/pictures/mega/production.mp4" width="912" height="528" alt="">
+            <span class="door__text"><span class="door__name">Production Department</span><span class="door__about">Corrugation &amp; print</span></span>
+            <span class="door__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+          </a>
+        </li>
+        <li style="--i:4">
+          <a class="door" href="store.html" data-department="store" data-plays>
+            <img class="picture" src="../assets/pictures/mega/store.webp" data-film="../assets/pictures/mega/store.mp4" width="912" height="528" alt="">
+            <span class="door__text"><span class="door__name">Store Department</span><span class="door__about">Materials &amp; stock</span></span>
+            <span class="door__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+          </a>
+        </li>
+        <li style="--i:5">
+          <a class="door" href="hrm.html" data-department="hrm" data-plays>
+            <img class="picture" src="../assets/pictures/mega/hrm.webp" data-film="../assets/pictures/mega/hrm.mp4" width="912" height="528" alt="">
+            <span class="door__text"><span class="door__name">HRM Department</span><span class="door__about">People &amp; payroll</span></span>
+            <span class="door__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg></span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </main>
 
   <footer class="foot">© <span id="year">2026</span> Mega Packaging Bangladesh Limited</footer>

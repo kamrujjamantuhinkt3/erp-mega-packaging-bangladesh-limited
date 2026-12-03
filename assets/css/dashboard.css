@@ -1,0 +1,1242 @@
+/* =====================================================================
+   Mega Packaging ERP: the dashboard
+   The user at the top, the welcome and the clock, the department doors,
+   and a department's own page. It builds on workspace.css, which has the
+   colours of each company, the top bar, the headings and the messages.
+   ===================================================================== */
+
+:root {
+  --ring: linear-gradient(135deg, #150a5c, #0b4fbf 52%, #29abe8);   /* the ring of the Mega logo */
+  --ink-1: #150a5c;
+  --ink-2-text: #0b4fbf;
+  --ink-3: #1c8fdc;
+  --soft: 0 1px 2px rgba(15, 29, 64, .05), 0 16px 34px -26px rgba(15, 29, 64, .45);
+  --lifted: 0 2px 4px rgba(15, 29, 64, .05), 0 30px 46px -26px rgba(15, 29, 64, .5);
+}
+
+/* ---------------------------------------------------------------------
+   Who is signed in
+   --------------------------------------------------------------------- */
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.account__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--ring);
+}
+
+.account__icon svg {
+  width: 100%;
+  height: 100%;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #eaf2fe, #cfe0fa);
+}
+
+.account__icon path,
+.account__icon circle {
+  fill: var(--deep);
+}
+
+.account__text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.account__text b {
+  overflow: hidden;
+  font: 600 14.5px/1.3 var(--font-body);
+  letter-spacing: -.005em;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account__text small {
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------
+   The welcome and the clock
+   --------------------------------------------------------------------- */
+
+.hero {
+  background: linear-gradient(180deg, #fff, var(--page));
+}
+
+.hero__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(18px, 3vh, 32px) clamp(16px, 3vw, 32px) clamp(8px, 1.4vh, 16px);
+}
+
+/* the hand (home.js writes it, from the letters in hand.js) */
+.hand {
+  position: relative;
+  max-width: 740px;
+  margin: 0;
+  line-height: 1;
+}
+
+.hand__ink {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 12974 / 2055;
+  overflow: visible;
+}
+
+.ink-a { stop-color: var(--ink-1); }
+.ink-b { stop-color: var(--ink-2-text); }
+.ink-c { stop-color: var(--ink-3); }
+
+.hand__pen {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 2;
+  width: clamp(92px, 11vw, 132px);
+  aspect-ratio: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hand.is-writing .hand__pen {
+  will-change: transform;
+}
+
+.hand__pen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 2.3% 97.7%;
+  transform: rotate(var(--turn, 0deg)) translateY(calc(var(--lift, 0) * -10px));
+}
+
+/* its shadow lies on the paper: it leaves the nib as the pen is lifted */
+.hand__pen .hand__shadow {
+  opacity: .13;
+  filter: brightness(0) blur(5px);
+  transform: translate(calc(var(--lift, 0) * 16px), calc(var(--lift, 0) * 12px)) rotate(calc(26deg + var(--turn, 0deg))) scale(.9);
+}
+
+/* the time in figures, and the date */
+.now {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: clamp(14px, 2.4vh, 26px) 0 0;
+}
+
+.figures {
+  display: flex;
+  align-items: center;
+  font: 700 34px/1 var(--font-head);
+  letter-spacing: -.01em;
+  color: var(--deep);
+}
+
+.figures > b {
+  width: .34em;
+  font-weight: 600;
+  text-align: center;
+  color: #9fb0cf;
+  transform: translateY(-.06em);
+}
+
+.figures__seconds {
+  display: flex;
+  color: var(--brand);
+}
+
+.figures small {
+  margin-left: 9px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: var(--brand-soft);
+  font: 700 12px/1 var(--font-head);
+  letter-spacing: .06em;
+  color: var(--brand);
+}
+
+.drum-digit {
+  display: inline-block;
+  width: .66em;
+  height: 1.16em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+}
+
+.drum-digit > span {
+  display: grid;
+  transition: transform .55s cubic-bezier(.3, 1.2, .4, 1);
+}
+
+.drum-digit i {
+  height: 1.16em;
+  font-style: normal;
+  line-height: 1.16em;
+  text-align: center;
+}
+
+.now__date {
+  display: grid;
+  padding-left: 20px;
+  border-left: 1px solid var(--line-strong);
+  line-height: 1.35;
+}
+
+.now__date b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* the clock itself */
+.clock {
+  --size: clamp(196px, 19.5vw, 262px);
+  position: relative;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  overflow: hidden;      /* a turning hand is a square: its corners would widen the page */
+  border-radius: 50%;
+  box-shadow: 0 calc(var(--size) * .1) calc(var(--size) * .17) calc(var(--size) * -.07) rgba(15, 29, 64, .42), 0 calc(var(--size) * .015) calc(var(--size) * .04) rgba(15, 29, 64, .14);
+  animation: clock-in .8s var(--ease-out) backwards;
+}
+
+@keyframes clock-in {
+  from { opacity: 0; transform: scale(.88); }
+}
+
+.clock__face {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.clock__hand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hand-dark  { fill: #0c1738; }
+.hand-light { fill: #34498c; }
+.hand-second { fill: #1b9ae6; }
+
+/* the light comes from the upper left, wherever the hand points */
+.clock__hand--shadow {
+  opacity: .26;
+  filter: blur(calc(var(--size) * .006));
+  translate: calc(var(--size) * .01) calc(var(--size) * .014);
+}
+
+.clock__hand--shadow path { fill: #0f1d40; }
+
+.clock__hand--shadow[data-hand="second"] {
+  opacity: .2;
+  translate: calc(var(--size) * .014) calc(var(--size) * .02);
+}
+
+.clock__cap {
+  position: absolute;
+  inset: 0;
+  width: 6.4%;
+  height: 6.4%;
+  margin: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ffffff, #cfd9e8 42%, #8c9cb8);
+  box-shadow: 0 1px 3px rgba(15, 29, 64, .5);
+}
+
+.head--doors {
+  margin-bottom: clamp(16px, 2.4vh, 24px);
+}
+
+.head--doors .head__title {
+  font-size: clamp(21px, 2vw, 25px);
+}
+
+/* ---------------------------------------------------------------------
+   The departments: each door is a picture of its work
+   --------------------------------------------------------------------- */
+
+.page--home {
+  padding-top: clamp(6px, 1.4vh, 16px);
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doors li {
+  animation: rise .7s var(--ease-out) backwards;
+  animation-delay: calc(.1s + var(--i) * .07s);
+}
+
+.door {
+  position: relative;
+  display: block;
+  aspect-ratio: 912 / 528;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e6eefa;
+  box-shadow: var(--soft);
+  color: inherit;
+  text-decoration: none;
+  transition: transform .4s var(--ease-out), box-shadow .4s;
+  isolation: isolate;
+  container-type: inline-size;      /* the words keep their size next to the picture */
+}
+
+/* a hairline round the picture, over it */
+.door::after,
+.form-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(18, 32, 74, .08);
+  border-radius: inherit;
+  pointer-events: none;
+  transition: border-color .3s;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+  transition: scale .8s var(--ease-out), opacity .2s;
+}
+
+video.picture {
+  opacity: 0;
+}
+
+video.picture.is-shown {
+  opacity: 1;
+}
+
+.door__text {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  padding: 5.9cqi 0 0 6.5cqi;
+}
+
+.door__name {
+  width: min-content;
+  font: 700 max(15px, 5.15cqi)/1.24 var(--font-head);
+  letter-spacing: -.02em;
+  color: var(--deep);
+}
+
+.door__about {
+  margin-top: 1.3cqi;
+  font-size: max(12px, 3.65cqi);
+  color: #4c5975;
+}
+
+.door__go {
+  position: absolute;
+  inset: auto auto 5.4cqi 6.5cqi;
+  display: grid;
+  place-items: center;
+  width: max(32px, 10.2cqi);
+  height: max(32px, 10.2cqi);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 6px 14px -6px rgba(15, 29, 64, .35);
+  color: var(--brand);
+  transition: background-color .3s, color .3s;
+}
+
+.door__go svg {
+  width: 47%;
+  height: 47%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .3s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .door:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--lifted);
+  }
+
+  .door:hover::after {
+    border-color: var(--brand-line);
+  }
+
+  .door:hover .picture {
+    scale: 1.035;
+  }
+
+  .door:hover .door__go {
+    background: var(--brand);
+    color: #fff;
+  }
+
+  .door:hover .door__go svg {
+    transform: translateX(2px);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   The icons (icons.js)
+   --------------------------------------------------------------------- */
+
+.icon {
+  --tone-line: var(--deep);
+  --tone-tint: #cfe0fa;
+  --tone-main: var(--brand);
+  --tone-bright: var(--sky);
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.icon .line {
+  fill: none;
+  stroke: var(--tone-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon .tint   { fill: var(--tone-tint); }
+.icon .main   { fill: var(--tone-main); }
+.icon .bright { fill: var(--tone-bright); }
+.icon .bright-line { stroke: var(--tone-bright); }
+.icon .in  { stroke: var(--in); stroke-width: 2.4; }
+.icon .out { stroke: var(--out); stroke-width: 2.4; }
+.icon .in-fill { fill: var(--in); }
+.icon .ring { stroke-width: 2.6; }
+.icon .halo { paint-order: stroke; stroke: #fff; stroke-width: 2.6; stroke-linejoin: round; }
+
+.icon text {
+  text-anchor: middle;
+}
+
+.icon .taka {
+  font: 700 11.5px var(--font-bn);
+  fill: #fff;
+}
+
+.icon .taka--small {
+  font-size: 9.5px;
+}
+
+.icon .period {
+  font: 800 10.4px var(--font-head);
+  letter-spacing: -.02em;
+  fill: var(--tone-line);
+}
+
+.icon .period--month { font-size: 9.6px; letter-spacing: .02em; text-transform: uppercase; }
+.icon .period--day   { font-size: 14.5px; }
+
+/* the soft tile an icon sits on */
+.badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 8px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #f4f8ff, #e4eefd);
+  box-shadow: inset 0 0 0 1px #dbe7fa;
+  transition: box-shadow .25s, background-color .25s;
+}
+
+.badge--large {
+  width: 88px;
+  height: 88px;
+  padding: 19px;
+  border-radius: 24px;
+}
+
+/* ---------------------------------------------------------------------
+   A department's page: its heading and the small clock
+   --------------------------------------------------------------------- */
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.title .badge {
+  width: 68px;
+  height: 68px;
+  padding: 11px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line), var(--soft);
+}
+
+.now--small {
+  flex: none;
+  gap: 16px;
+  margin: 0;
+}
+
+.now--small .clock {
+  --size: 76px;
+}
+
+.now--small .now__date {
+  justify-items: end;
+  padding: 0;
+  border: 0;
+  text-align: right;
+}
+
+.now--small .figures {
+  font-size: 21px;
+}
+
+.now--small .figures small {
+  margin-left: 7px;
+  padding: 4px 6px;
+  font-size: 10.5px;
+}
+
+.now--small .now__date > span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------------
+   Its two panels
+   --------------------------------------------------------------------- */
+
+.boards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 24px;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: var(--soft);
+  animation: rise .7s var(--ease-out) .08s backwards;
+}
+
+.board + .board {
+  animation-delay: .18s;
+}
+
+.board__head {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 12px 18px;
+}
+
+.board__title {
+  margin: 0;
+  font: 700 19px/1.3 var(--font-head);
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+
+.board__lead {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* what a button says it does: "Open form ↗", "View list ⌄" */
+.open {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px 10px 17px;
+  border-radius: 99px;
+  background: var(--tone, var(--brand));
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: #fff;
+  transition: background-color .25s, color .25s, box-shadow .25s;
+}
+
+.arrow {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .3s var(--ease-out);
+}
+
+/* entry forms */
+.board__forms {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-height: 232px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #eaf1fc;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+/* the same colours as the edges of their pictures */
+.form-card--in  { --tone: var(--in);  background: linear-gradient(#e9f5ef, #f0f8f0 50%); }
+.form-card--out { --tone: var(--out); background: linear-gradient(#f9efe9, #f9f3ee 50%); }
+
+.form-card__text {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  max-width: 46%;
+  padding: 22px 0 22px 24px;
+}
+
+.form-card .badge {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 14px;
+  padding: 9px;
+  background: #fff;
+  box-shadow: 0 8px 18px -10px rgba(15, 29, 64, .4);
+}
+
+.form-card--in .icon  { --tone-line: var(--in);  --tone-tint: #cfe9d7; }
+.form-card--out .icon { --tone-line: var(--out); --tone-tint: #f3d3ca; }
+
+.form-card .name {
+  font: 700 19px/1.25 var(--font-head);
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.form-card .about {
+  margin-top: 5px;
+  font-size: 14px;
+  color: #4c5975;
+}
+
+.form-card .open {
+  margin-top: 16px;
+}
+
+/* a form without a picture: one row */
+.form-card--plain {
+  flex: none;
+  min-height: 0;
+  background: #f3f7fe;
+}
+
+.form-card--plain .form-card__text {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  width: 100%;
+  max-width: none;
+  padding: 18px;
+}
+
+.form-card--plain .badge {
+  grid-row: span 2;
+  margin: 0;
+}
+
+.form-card--plain .name {
+  grid-area: 1 / 2;
+  align-self: end;
+  font-size: 17px;
+}
+
+.form-card--plain .about {
+  grid-area: 2 / 2;
+  align-self: start;
+  margin-top: 3px;
+}
+
+.form-card--plain .open {
+  grid-area: 1 / 3 / span 2;
+  margin: 0;
+}
+
+.form-card--plain .name:has(+ .about:empty) {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.form-card--plain .about:empty {
+  display: none;
+}
+
+/* no forms yet */
+.none {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  min-height: 300px;
+  border-radius: 18px;
+  background: #f7f9fc;
+}
+
+.none b {
+  font: 700 18px/1.3 var(--font-head);
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+
+/* reports: the cover gives way to the list */
+.reports-desk {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-rows: 1fr 0fr;
+  min-height: 500px;      /* the same height, open or closed */
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f4f7fc linear-gradient(#deebf9, #edf3fa 55%);
+  transition: grid-template-rows .6s var(--ease-fold);
+}
+
+.reports-desk.is-open {
+  grid-template-rows: 0fr 1fr;
+  background-image: none;
+}
+
+.reports-cover {
+  position: relative;
+  min-height: 500px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  text-align: left;
+  transition: min-height .6s var(--ease-fold);
+}
+
+button.reports-cover {
+  cursor: pointer;
+}
+
+.reports-desk.is-open .reports-cover {
+  min-height: 66px;
+}
+
+.reports-cover .picture {
+  object-position: 50% 60%;
+}
+
+.reports-desk.is-open .picture {
+  opacity: 0;
+}
+
+.reports-cover__bar {
+  position: absolute;
+  inset: auto 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 66px;
+  padding: 11px 13px 11px 20px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 14px 30px -18px rgba(15, 29, 64, .5);
+  transition: inset .6s var(--ease-fold), background-color .4s, box-shadow .4s;
+}
+
+.reports-desk.is-open .reports-cover__bar {
+  inset: auto 0 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.reports-cover__text {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.reports-cover__text b {
+  font: 700 19px/1.25 var(--font-head);
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.reports-cover__text small {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.reports-desk.is-open .reports-cover .arrow {
+  transform: rotate(180deg);
+}
+
+.reports-list {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s .6s;
+}
+
+.reports-desk.is-open .reports-list {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.reports-list ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  height: 100%;
+  margin: 0;
+  padding: 0 12px 12px;
+  list-style: none;
+}
+
+/* a short list keeps its cards their own height */
+.reports-list ul:not(:has(li:nth-child(5))) {
+  align-content: start;
+}
+
+.reports-list li {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .2s, transform .2s;
+}
+
+.reports-desk.is-open li {
+  opacity: 1;
+  transform: none;
+  transition: opacity .45s var(--ease-out), transform .55s var(--ease-out);
+  transition-delay: calc(.2s + var(--i) * .05s);
+}
+
+.report-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 9px;
+  height: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .25s, box-shadow .3s, transform .3s var(--ease-out);
+}
+
+.report-card__text {
+  display: grid;
+  align-content: start;
+}
+
+.report-card .name {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.005em;
+  color: var(--ink);
+}
+
+.report-card .about {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.report-card .badge {
+  width: 48px;
+  height: 48px;
+  padding: 6px;
+  border-radius: 13px;
+}
+
+/* the arrow alone: "Open" is there for anyone who can't see it */
+.report-card .open {
+  position: absolute;
+  inset: 13px 13px auto auto;
+  padding: 7px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.report-card:not(.is-pending) .label {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+@media (hover: hover) {
+  .form-card:hover .picture,
+  button.reports-cover:hover .picture {
+    scale: 1.03;
+  }
+
+  .form-card:hover .arrow,
+  .report-card:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .form-card:hover .open,
+  .reports-cover:hover .open {
+    box-shadow: 0 10px 20px -10px var(--tone, var(--brand));
+  }
+
+  .report-card:hover {
+    border-color: var(--brand-line);
+    box-shadow: 0 16px 26px -20px rgba(15, 29, 64, .6);
+    transform: translateY(-2px);
+  }
+
+  .report-card:hover .open {
+    background: var(--brand);
+    color: #fff;
+  }
+}
+
+/* a form or report whose sheet isn't linked yet */
+.is-pending .open,
+.is-pending:hover .open {
+  padding-right: 17px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.report-card.is-pending .open {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.is-pending .arrow {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------
+   Keyboard focus
+   --------------------------------------------------------------------- */
+
+.door:focus-visible,
+.form-card:focus-visible,
+.report-card:focus-visible,
+.reports-cover:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.reports-cover:focus-visible,
+.report-card:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---------------------------------------------------------------------
+   Smaller screens
+   --------------------------------------------------------------------- */
+
+@media (max-width: 1240px) {
+  .boards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* on a wide card the picture keeps its size, at the right, and fades into the card */
+  .form-card {
+    min-height: 260px;
+  }
+
+  .form-card .picture {
+    inset: 0 0 0 auto;
+    width: min(100%, 600px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%);
+    mask-image: linear-gradient(90deg, transparent, #000 28%);
+  }
+}
+
+@media (min-width: 821px) and (max-width: 1240px) {
+  .reports-cover .picture {
+    inset: 0 auto 0 50%;
+    width: 760px;
+    margin-left: -380px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  }
+}
+
+@media (max-width: 1180px) {
+  .doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .account__text small {
+    display: none;
+  }
+}
+
+/* the user's name takes the place of the ERP's, next to the same logo */
+@media (max-width: 780px) {
+  .topbar__brand span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .account {
+    gap: 9px;
+  }
+
+  .account__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .account__text b {
+    max-width: 132px;
+    font-size: 13.5px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+
+  .hero__in {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 22px;
+    text-align: center;
+  }
+
+  .hand {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .hand__ink {
+    aspect-ratio: 6800 / 3180;
+  }
+
+  .now {
+    justify-content: center;
+  }
+
+  .hero .now {
+    gap: 14px;
+  }
+
+  .hero .figures {
+    font-size: clamp(24px, 7.2vw, 28px);
+  }
+
+  .hero .now__date {
+    padding-left: 14px;
+    font-size: clamp(13.5px, 4vw, 16px);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .doors {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .title {
+    gap: 14px;
+  }
+
+  .title .badge {
+    width: 54px;
+    height: 54px;
+    padding: 10px;
+    border-radius: 15px;
+  }
+
+  .title .head__title {
+    font-size: 23px;
+  }
+
+  .now--small {
+    flex-direction: row-reverse;
+  }
+
+  .now--small .now__date {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .board {
+    padding: 8px;
+    border-radius: 22px;
+  }
+
+  /* the picture above, the words under it */
+  .form-card {
+    min-height: 0;
+  }
+
+  .form-card--plain .form-card__text {
+    column-gap: 12px;
+    padding: 14px;
+  }
+
+  .form-card .picture {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 176px;
+    -webkit-mask-image: linear-gradient(#000 82%, transparent);
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+
+  .picture ~ .form-card__text {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    padding: 16px;
+  }
+
+  .picture ~ .form-card__text .badge {
+    grid-column: 1 / -1;
+    margin-bottom: 112px;
+  }
+
+  .picture ~ .form-card__text .about {
+    grid-row: 3;
+    padding-right: 12px;
+  }
+
+  .form-card .name {
+    font-size: 17px;
+  }
+
+  .form-card .about {
+    font-size: 13px;
+  }
+
+  .form-card .open {
+    padding: 9px 11px 9px 15px;
+    font-size: 13.5px;
+  }
+
+  .picture ~ .form-card__text .open {
+    grid-area: 2 / 2 / span 2;
+    margin: 0;
+  }
+
+  /* a form without a picture: its arrow alone, like the reports */
+  .form-card--plain:not(.is-pending) .label {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .form-card--plain:not(.is-pending) .open {
+    padding: 8px;
+  }
+
+  .form-card--plain.is-pending .open {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+
+  .reports-desk,
+  .reports-cover {
+    min-height: 330px;
+  }
+
+  .reports-list ul {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 8px 8px;
+  }
+
+  /* one under another, each as a row */
+  .report-card {
+    grid-template-rows: auto;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    min-height: 0;
+    padding: 12px 46px 12px 12px;
+  }
+
+  .report-card__text {
+    align-content: center;
+  }
+
+  .report-card .open {
+    inset: 0 8px 0 auto;
+    height: max-content;
+    margin: auto 0;
+    padding: 7px;
+  }
+
+  .report-card.is-pending {
+    padding-right: 12px;
+  }
+
+  .report-card.is-pending .open {
+    position: static;
+    grid-column: 2;
+    justify-self: start;
+    padding: 5px 10px;
+  }
+}
