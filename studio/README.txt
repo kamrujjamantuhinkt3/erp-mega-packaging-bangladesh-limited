@@ -7,7 +7,7 @@ Pictures and films (3D scenes, in pictures/scenes.js). In the folder studio/pict
   node shot.js accounts-card 912 480 60                           a quick look, saved in out/
   node cards.js ../../assets/pictures/mega 420 accounts           a card of the first page: its picture and the top that rises over the card
   node film.js accounts-card 3 130 24 912 480                     its film, saved in out/ (copy it as card-accounts.mp4, next to the picture)
-  node stills.js ../../assets/pictures/mega 420 reports,user      the other pictures: received, expenses, reports, commercial-desk ..., dial, quill, user
+  node stills.js ../../assets/pictures/mega 420 reports           the other pictures: received, expenses, reports, commercial-desk ..., dial, quill
   node film.js received,expenses 3 130 24 1200 520                the two entry forms
   node film.js reports 3 130 24 1120 1000                         the reports picture
   node film.js store-desk,hrm-desk 3 110 25 1120 1000             the departments' Reports panels

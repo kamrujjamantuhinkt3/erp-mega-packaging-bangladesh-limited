@@ -32,15 +32,6 @@ export const SCENES = {
     const bar = mat('#16264f', { rough: 0.2, metal: 0.35, clear: 1, clearRough: 0.05 }); for (let i = 0; i < 12; i++) { const q = i % 3 === 0, a = i * Math.PI / 6, put = (dx) => { const b = rbox(q ? 0.04 : 0.028, 0.03, q ? 0.15 : 0.112, 0.008, bar, dx, 0.018, -(q ? 0.69 : 0.708)); const h = new THREE.Group(); h.add(b); h.rotation.y = -a; scene.add(h); }; if (i === 0) { put(-0.03); put(0.03); } else put(0); }
     return { scene, camera, focus: new THREE.Vector3(0, 0, 0), radius: 1.6, lens: 0, fixed: true, key: { dir: [-0.5, 0.95, -0.62], soft: 0.16, power: 0.62 }, sky: 0.38 };
   },
-  // the user's logo: the company's, in the ring of the clock, with the small badge of a person
-  user() {
-    const s = SCENES.dial(), { scene } = s; scene.children.filter((o) => o.geometry?.type === 'PlaneGeometry' || o.type === 'Group').forEach((o) => scene.remove(o));
-    const face = tex(2048, 2048, (g, w) => { const c = w / 2, u = c / 0.89; const l = g.createRadialGradient(c, c, 0, c, c, c); l.addColorStop(0, '#ffffff'); l.addColorStop(0.75, '#fcfdff'); l.addColorStop(1, '#e8eff8'); g.fillStyle = l; g.fillRect(0, 0, w, w); g.strokeStyle = '#c9d6ea'; g.lineWidth = 5; g.beginPath(); g.arc(c, c, 0.82 * u, 0, 7); g.stroke(); const W = 1.28 * u, H = W * 912 / 1171; g.globalCompositeOperation = 'multiply'; g.drawImage(images.logo, c - W / 2, c - H / 2 - 0.07 * u, W, H); });
-    Object.assign(scene.children.find((o) => o.geometry?.type === 'CircleGeometry').material, { map: face, envMapIntensity: 0.04, clearcoat: 0, roughness: 0.9 });      // matt, so the logo keeps its own colours
-    const pin = new THREE.Group(), rim = lathe([[0, 0], [0.245, 0], [0.262, 0.03], [0.262, 0.07], [0.25, 0.088], [0.222, 0.088], [0.216, 0.07]], mat('#ffffff', { rough: 0.25, clear: 0.6 }), 0, 0, 0, 120); const blue = mesh(new THREE.CircleGeometry(0.222, 90), mat('#1257d0', { rough: 0.25, clear: 1, clearRough: 0.06 })); blue.rotation.x = -Math.PI / 2; blue.position.y = 0.072;
-    const bust = new THREE.Shape(); bust.moveTo(-0.118, -0.12); bust.bezierCurveTo(-0.118, -0.02, -0.07, 0.005, 0, 0.005); bust.bezierCurveTo(0.07, 0.005, 0.118, -0.02, 0.118, -0.12); bust.bezierCurveTo(0.07, -0.165, -0.07, -0.165, -0.118, -0.12); const white = plastic('#ffffff', { rough: 0.3 }), b = slab(bust, 0.016, white, 0.012); b.rotation.x = -Math.PI / 2; b.position.y = 0.074; const head = ball(0.066, white, 0, 0.078, -0.078); head.scale.y = 0.5; pin.add(rim, blue, b, head); pin.position.set(0.655, 0.06, 0.655); scene.add(pin);
-    return s;
-  },
   // the fountain pen that writes the welcome: its nib points to the lower left corner of the picture
   quill() {
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(8, 1, 1, 100); camera.position.set(0, 1.0 / Math.tan(4 * Math.PI / 180), 0); camera.up.set(0, 0, -1); camera.lookAt(0, 0, 0);

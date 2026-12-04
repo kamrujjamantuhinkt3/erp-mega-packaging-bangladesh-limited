@@ -3,7 +3,7 @@ import { loadImages } from './parts.js';
 import { SCENES } from './scenes.js';
 const canvas = document.getElementById('view'); const studio = makeStudio(canvas);
 await document.fonts.load('700 20px Mont'); await document.fonts.load('700 20px "Nirmala UI"', '৳');
-await loadImages({ ...(await fetch('img/post.png').then((r) => r.ok).catch(() => false) ? { post: 'img/post.png' } : {}), badge: 'img/badge.webp', full: 'img/mega-logo-full-light.png', mark: 'img/mega-logo-mark-light.png', logo: 'img/mega-logo.png' });
+await loadImages({ ...(await fetch('img/post.png').then((r) => r.ok).catch(() => false) ? { post: 'img/post.png' } : {}), badge: 'img/badge.webp', full: 'img/mega-logo-full-light.png', mark: 'img/mega-logo-mark-light.png' });
 const made = {}; const get = (n) => (made[n] ||= SCENES[n]());
 window.still = (name, w, h, samples = 160, t = 0) => { studio.size(w, h); const s = get(name); s.pose?.(t); const t0 = performance.now(); studio.shoot(s, samples); return Math.round(performance.now() - t0); };
 window.png = (type = 'image/png', q) => new Promise((r) => canvas.toBlob((b) => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.readAsDataURL(b); }, type, q));
